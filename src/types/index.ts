@@ -5099,3 +5099,171 @@ export interface PmUshaSummaryStats {
   certificates: PmUshaUtilizationCertificate[];
 }
 
+// --- Phase 59: Smart Campus Unnat Bharat Abhiyan (UBA) & Gram Panchayat Rural Development Gateway ---
+
+export type UbaClusterStatus = 'Active' | 'Under_Review' | 'Empanelled' | 'Graduated';
+
+export type UbaSurveyStatus = 'Pending' | 'In_Progress' | 'Completed' | 'Verified';
+
+export type UbaVdpStatus = 'Draft' | 'Submitted' | 'Approved' | 'Under_Execution';
+
+export type UbaSegTheme =
+  | 'SUSTAINABLE_AGRICULTURE'
+  | 'WATER_RESOURCE_MANAGEMENT'
+  | 'RENEWABLE_ENERGY'
+  | 'ARTISANS_RURAL_LIVELIHOOD'
+  | 'BASIC_AMENITIES_SANITATION';
+
+export type UbaToiletStatus =
+  | 'Individual_Household_Latrine'
+  | 'Community_Toilet'
+  | 'Open_Defecation';
+
+export type UbaEnergySource =
+  | 'LPG_Ujjwala'
+  | 'Solar_Rooftop'
+  | 'Biomass_Wood'
+  | 'Grid_Electricity';
+
+export type UbaProjectStage =
+  | 'Concept_Proposal'
+  | 'SEG_Screening'
+  | 'RCI_Reviewed'
+  | 'Sanctioned'
+  | 'Implemented'
+  | 'Evaluated';
+
+export type UbaImplementationStatus =
+  | 'Not_Started'
+  | 'Pilot_Testing'
+  | 'Deployed'
+  | 'Field_Validated';
+
+export type UbaGrantScheme =
+  | 'VILLAGE_SURVEY_SEED_GRANT'
+  | 'SEG_TECH_CUSTOMIZATION'
+  | 'SEG_TECH_DEVELOPMENT'
+  | 'DISTRICT_CONVERGENCE';
+
+export type UbaUcStatus = 'Pending' | 'Submitted' | 'Audited' | 'Accepted';
+
+export interface UbaInstitutionalProfile {
+  id: string;
+  college_id?: string;
+  uba_pi_code: string;
+  aishe_code: string;
+  coordinator_name: string;
+  coordinator_email: string;
+  coordinator_phone: string;
+  rci_name: string;
+  nci_name: string;
+  allocated_cluster_size: number;
+  active_adopted_villages: number;
+  total_surveys_completed: number;
+  total_tech_projects: number;
+  grant_sanctioned_lakhs: number;
+  grant_utilized_lakhs: number;
+  status: UbaClusterStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface UbaAdoptedVillage {
+  id: string;
+  college_id?: string;
+  village_code: string;
+  village_name: string;
+  gram_panchayat: string;
+  sub_district_taluka: string;
+  district: string;
+  state: string;
+  census_code: string;
+  total_households: number;
+  total_population: number;
+  adoption_date: string;
+  sarpanch_name: string;
+  sarpanch_phone: string;
+  baseline_survey_status: UbaSurveyStatus;
+  surveyed_households: number;
+  vdp_status: UbaVdpStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface UbaHouseholdSurvey {
+  id: string;
+  college_id?: string;
+  survey_code: string;
+  village_id?: string;
+  village_name?: string;
+  family_head_name: string;
+  household_members_count: number;
+  primary_occupation: string;
+  drinking_water_source: string;
+  toilet_facility_status: UbaToiletStatus;
+  energy_source: UbaEnergySource;
+  annual_income_bracket: string;
+  primary_community_need: string;
+  surveyor_student_id: string;
+  survey_date: string;
+  verification_status: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface UbaTechnologyProject {
+  id: string;
+  college_id?: string;
+  project_code: string;
+  title: string;
+  seg_theme: UbaSegTheme;
+  village_id?: string;
+  village_name?: string;
+  innovative_solution: string;
+  sanctioned_amount_lakhs: number;
+  expenditure_lakhs: number;
+  target_beneficiary_families: number;
+  approval_stage: UbaProjectStage;
+  implementation_status: UbaImplementationStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface UbaGrantAllocation {
+  id: string;
+  college_id?: string;
+  grant_code: string;
+  scheme_category: UbaGrantScheme;
+  sanction_order_ref: string;
+  sanction_date: string;
+  disbursed_amount_lakhs: number;
+  spent_amount_lakhs: number;
+  pfms_payment_ref: string;
+  uc_submission_status: UbaUcStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface UbaSummaryStats {
+  ubaPiCode: string;
+  aisheCode: string;
+  rciName: string;
+  nciName: string;
+  allocatedClusterSize: number;
+  activeAdoptedVillages: number;
+  totalSurveysCompleted: number;
+  totalHouseholdsTargeted: number;
+  surveyCompletionRatePct: number;
+  totalTechProjectsCount: number;
+  activeDeploymentsCount: number;
+  totalGrantSanctionedLakhs: number;
+  totalGrantUtilizedLakhs: number;
+  grantUtilizationRatePct: number;
+  totalRuralBeneficiaries: number;
+  profile: UbaInstitutionalProfile;
+  villages: UbaAdoptedVillage[];
+  surveys: UbaHouseholdSurvey[];
+  projects: UbaTechnologyProject[];
+  grants: UbaGrantAllocation[];
+}
+
