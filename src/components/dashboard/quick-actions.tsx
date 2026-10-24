@@ -38,6 +38,7 @@ import {
   Landmark,
   FileSpreadsheet,
   Server,
+  Sprout,
 } from "lucide-react";
 import { cn } from "cn";
 
@@ -477,6 +478,16 @@ const actionItems: QuickActionItem[] = [
     iconBg: "bg-emerald-500/10 dark:bg-emerald-500/20",
     iconColor: "text-emerald-600 dark:text-emerald-400",
     badge: "Phase 58",
+    badgeBg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
+  },
+  {
+    title: "UBA Rural Gateway",
+    description: "Gram Panchayat village cluster adoption, household baseline surveys & SEG tech interventions",
+    href: "/uba",
+    icon: Sprout,
+    iconBg: "bg-emerald-500/10 dark:bg-emerald-500/20",
+    iconColor: "text-emerald-600 dark:text-emerald-400",
+    badge: "Phase 59",
     badgeBg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
   },
   {

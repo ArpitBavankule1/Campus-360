@@ -47,6 +47,7 @@ import {
   Landmark,
   FileSpreadsheet,
   Server,
+  Sprout,
 } from "lucide-react";
 import { useAuth } from "@/components/layout/auth-provider";
 import { Badge } from "@/components/ui/badge";
@@ -319,6 +320,12 @@ const studentNavItems: NavItem[] = [
     href: "/pm-usha",
     icon: Landmark,
     badge: "Phase 58",
+  },
+  {
+    title: "Unnat Bharat Abhiyan (UBA)",
+    href: "/uba",
+    icon: Sprout,
+    badge: "Phase 59",
   },
   {
     title: "Campus Explorer",
