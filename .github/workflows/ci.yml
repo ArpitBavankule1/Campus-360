@@ -168,6 +168,9 @@ jobs:
       - name: Verify Phase 58 (PM-USHA Grants & Institutional Development Gateway)
         run: node scripts/verify-phase58.mjs
 
+      - name: Verify Phase 59 (Unnat Bharat Abhiyan UBA & Rural Development Gateway)
+        run: node scripts/verify-phase59.mjs
+
       - name: Verify Master Security & Anti-Injection Suite
         run: node scripts/verify-security.mjs
 
