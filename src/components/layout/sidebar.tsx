@@ -328,6 +328,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 59",
   },
   {
+    title: "NATS 2.0 Apprenticeship",
+    href: "/nats",
+    icon: Briefcase,
+    badge: "Phase 60",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,

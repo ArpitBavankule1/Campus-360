@@ -491,6 +491,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
   },
   {
+    title: "NATS Internship Gateway",
+    description: "BOAT graduate & diploma apprenticeships, OJT contracts, DBT stipend claims & NAC credentials",
+    href: "/nats",
+    icon: Briefcase,
+    iconBg: "bg-blue-500/10 dark:bg-blue-500/20",
+    iconColor: "text-blue-600 dark:text-blue-400",
+    badge: "Phase 60",
+    badgeBg: "bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",
