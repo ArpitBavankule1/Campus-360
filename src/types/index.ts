@@ -5267,3 +5267,170 @@ export interface UbaSummaryStats {
   grants: UbaGrantAllocation[];
 }
 
+// ============================================================================
+// Phase 60: Smart Campus National Apprenticeship Training Scheme (NATS 2.0)
+// & Industry Internship Gateway Types
+// ============================================================================
+
+export type NatsBoatRegion =
+  | "BOAT Western Region (Mumbai)"
+  | "BOAT Southern Region (Chennai)"
+  | "BOAT Northern Region (Kanpur)"
+  | "BOAT Eastern Region (Kolkata)";
+
+export type NatsQualificationTier =
+  | "Graduate Apprentice"
+  | "Technician/Diploma Apprentice"
+  | "Degree Apprentice (Embedded)"
+  | "General Stream Apprentice";
+
+export type NatsDossierStatus = "Pending" | "Verified" | "Contracted" | "Completed";
+
+export type NatsApprenticeCategory =
+  | "Graduate Engineering"
+  | "Technician Apprentice"
+  | "NEP Embedded Internship"
+  | "General Stream Apprentice";
+
+export type NatsContractStatus =
+  | "Submitted"
+  | "Approved_BOAT"
+  | "Active"
+  | "Completed"
+  | "Terminated";
+
+export type NatsDisbursementStatus =
+  | "Pending_Approval"
+  | "Industry_Credited"
+  | "DBT_Credited"
+  | "Audit_Flagged";
+
+export type NatsCertificateType =
+  | "National Apprenticeship Certificate (NAC)"
+  | "Certificate of Proficiency (COP)";
+
+export type NatsCertificateGrade = "O" | "A+" | "A" | "B+";
+
+export type NatsValidityStatus = "Issued" | "Revoked" | "Archived";
+
+export interface NatsInstitutionalProfile {
+  id: string;
+  college_id?: string;
+  nats_institution_code: string;
+  aishe_code: string;
+  boat_region: NatsBoatRegion;
+  nodal_officer_name: string;
+  nodal_officer_email: string;
+  nodal_officer_phone: string;
+  establishment_category: string;
+  enrolled_students_count: number;
+  active_contracts_count: number;
+  total_dbt_disbursed_lakhs: number;
+  partner_industries_count: number;
+  compliance_score: number;
+  portal_status: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NatsStudentEnrollment {
+  id: string;
+  college_id?: string;
+  student_nats_id: string;
+  student_name: string;
+  apaar_id: string;
+  enrollment_roll: string;
+  discipline: string;
+  qualification_tier: NatsQualificationTier;
+  passout_year: number;
+  bank_aadhaar_seeded: boolean;
+  dossier_status: NatsDossierStatus;
+  dossier_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NatsApprenticeshipContract {
+  id: string;
+  college_id?: string;
+  contract_code: string;
+  student_id?: string;
+  student_name?: string;
+  student_nats_id?: string;
+  establishment_name: string;
+  establishment_reg_no: string;
+  apprentice_category: NatsApprenticeCategory;
+  training_discipline: string;
+  duration_months: number;
+  start_date: string;
+  end_date: string;
+  industry_stipend_monthly: number;
+  govt_dbt_share_monthly: number;
+  total_stipend_monthly: number;
+  contract_status: NatsContractStatus;
+  boat_approval_ref: string;
+  industry_mentor_name: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NatsStipendDisbursement {
+  id: string;
+  college_id?: string;
+  disbursement_code: string;
+  contract_id?: string;
+  contract_code?: string;
+  student_name?: string;
+  establishment_name?: string;
+  pay_month_year: string;
+  attendance_days: number;
+  total_stipend_claimed: number;
+  industry_share_paid: number;
+  dbt_govt_subsidy: number;
+  pfms_batch_ref: string;
+  disbursement_status: NatsDisbursementStatus;
+  processed_date: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NatsCertificateIssuance {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  student_id?: string;
+  student_name?: string;
+  student_nats_id?: string;
+  contract_id?: string;
+  establishment_name?: string;
+  certificate_type: NatsCertificateType;
+  final_grade: NatsCertificateGrade;
+  assessed_score_pct: number;
+  boat_seal_signature: string;
+  qr_verification_hash: string;
+  issue_date: string;
+  validity_status: NatsValidityStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NatsSummaryStats {
+  natsInstitutionCode: string;
+  aisheCode: string;
+  boatRegion: NatsBoatRegion;
+  nodalOfficerName: string;
+  establishmentCategory: string;
+  enrolledStudentsCount: number;
+  activeContractsCount: number;
+  partnerIndustriesCount: number;
+  totalDbtDisbursedLakhs: number;
+  complianceScore: number;
+  placementRatePct: number;
+  activeApprenticeshipsCount: number;
+  profile: NatsInstitutionalProfile;
+  students: NatsStudentEnrollment[];
+  contracts: NatsApprenticeshipContract[];
+  disbursements: NatsStipendDisbursement[];
+  certificates: NatsCertificateIssuance[];
+}
+
