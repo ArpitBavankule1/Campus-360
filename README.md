@@ -331,6 +331,13 @@ graph TD
 - **Subject Expert Group (SEG) Rural Tech Interventions**: Grassroots technology deployment ledger across 5 national themes (Sustainable Agriculture, Water Resource Management, Renewable Energy, Artisans & Rural Livelihoods, Basic Amenities).
 - **MoE UBA Seed Grants & PFMS Allocation Ledger**: Transparent financial tracking for village survey grants (₹1.75L), SEG technology customization grants (₹1.00L), District Collector convergence funds, and audited GFR 12-A utilization certificates.
 
+### 49. 💼 Smart Campus National Apprenticeship Training Scheme (NATS 2.0) & Industry Internship Gateway (Phase 60)
+- **Board of Apprenticeship Training (BOAT) Institutional Governance**: Ministry of Education institutional establishment code (`NATS-INST-MH-20419`) linked with BOAT Western Region (Mumbai) and AICTE for formal graduate and diploma apprenticeship contracts.
+- **Candidate Dossiers & APAAR ID Synchronization**: Verified student registry with Automated Permanent Academic Account Registry (APAAR ID), bank Aadhaar seeding for DBT entitlement, and tamper-evident SHA-256 dossier hashes.
+- **Tripartite Industry Apprenticeship Contracts**: Registered On-the-Job Training (OJT) agreements (`NAT-CON-2026-XXXX`) with empanelled industrial establishments (Tata Motors, Siemens, L&T, Infosys) featuring monthly stipend breakdowns and formal BOAT approval orders.
+- **Monthly Stipend Ledger & PFMS Direct Benefit Transfer (DBT)**: Transparent monthly claim disbursements tracking industry contribution and Government of India DBT subsidies (50% up to ₹4,500/month) direct to student bank accounts.
+- **National Apprenticeship Certificates (NAC) & Verification**: Verifiable digital proficiency credentials issued under BOAT authority with final letter grades (`O`, `A+`), assessed score percentages, and cryptographic QR verification hashes.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -541,6 +548,9 @@ node scripts/verify-phase58.mjs
 
 # Phase 59: Smart Campus Unnat Bharat Abhiyan (UBA) & Village Development Gateway
 node scripts/verify-phase59.mjs
+
+# Phase 60: Smart Campus National Apprenticeship Training Scheme (NATS 2.0) & Industry Internship Gateway
+node scripts/verify-phase60.mjs
 
 # Run production build validation
 npm run build
