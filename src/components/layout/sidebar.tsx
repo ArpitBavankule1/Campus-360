@@ -334,6 +334,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 60",
   },
   {
+    title: "NDLI Digital Library Club",
+    href: "/ndli",
+    icon: BookOpen,
+    badge: "Phase 61",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,

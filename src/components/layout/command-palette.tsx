@@ -162,6 +162,7 @@ export function CommandPalette() {
     { id: "p-pm-usha", title: "PM-USHA Grants & Institutional Development", subtitle: "National higher education funding, MERU upgrades, PFMS allocations & GFR 12-A", category: "Navigation", href: "/pm-usha", icon: Landmark },
     { id: "p-uba", title: "Unnat Bharat Abhiyan (UBA) Rural Gateway", subtitle: "Gram Panchayat adoption, baseline household surveys, SEG rural tech & VDP ledger", category: "Navigation", href: "/uba", icon: Sprout },
     { id: "p-nats", title: "NATS 2.0 Apprenticeship & Internship Gateway", subtitle: "BOAT regional apprenticeship contracts, DBT monthly stipends & National Apprenticeship Certificates", category: "Navigation", href: "/nats", icon: Briefcase },
+    { id: "p-ndli", title: "National Digital Library of India (NDLI) Club", subtitle: "MoE & IIT-KGP 100M+ e-resources, national reading challenges, patron passports & verified credentials", category: "Navigation", href: "/ndli", icon: BookOpen },
     { id: "p-explore", title: "Campus Explorer", subtitle: "Directory of buildings & facilities", category: "Navigation", href: "/explore", icon: Compass },
     { id: "p-map", title: "Interactive 3D Campus Map", subtitle: "Real-time geographical pinpoints", category: "Navigation", href: "/map", icon: MapPin },
     { id: "p-time", title: "Class Timetable", subtitle: "Day-wise lecture routines", category: "Navigation", href: "/timetable", icon: CalendarDays },
