@@ -338,6 +338,13 @@ graph TD
 - **Monthly Stipend Ledger & PFMS Direct Benefit Transfer (DBT)**: Transparent monthly claim disbursements tracking industry contribution and Government of India DBT subsidies (50% up to ₹4,500/month) direct to student bank accounts.
 - **National Apprenticeship Certificates (NAC) & Verification**: Verifiable digital proficiency credentials issued under BOAT authority with final letter grades (`O`, `A+`), assessed score percentages, and cryptographic QR verification hashes.
 
+### 50. 📚 Smart Campus National Digital Library of India (NDLI) & Institutional Club Gateway (Phase 61)
+- **Ministry of Education & IIT Kharagpur NDLI Club Charter**: Official institutional club charter (`NDLI-CLUB-MH-2026-0842`) under the National Mission on Education through ICT (NMEICT) with Diamond Tier ranking and Principal Patron leadership.
+- **100M+ National Digital Repository & Open Access Explorer**: Cross-discipline e-resources across Textbooks, Research Articles, Shodhganga Theses, NPTEL Audio/Video Lectures, Virtual Labs Simulations, and Historical Manuscripts.
+- **Institutional Patron Membership Ledger & Sync Telemetry**: Unified directory of enrolled scholars, faculty fellows, and executive officers with unique NDLI User IDs, live sync status, reading hours logged, and download metrics.
+- **National Reading Challenges, Quizzes & Book Review Hackathons**: Campus-wide activities including National Reading Month, All-India Knowledge Master Quizzes, and peer-reviewed book review hackathons with national leaderboard tracking.
+- **Cryptographic QR Credentials & NAAC Criterion 4.2 Compliance**: Verifiable digital citations and certificates of achievement (`CL-NDLI-CERT-2026-XXXX`) with SHA-256 hashes, full NAAC Criterion IV Library Learning Resources accreditation telemetry (98.4% score).
+
 ---
 
 ## 🛠️ Technology Stack
@@ -551,6 +558,9 @@ node scripts/verify-phase59.mjs
 
 # Phase 60: Smart Campus National Apprenticeship Training Scheme (NATS 2.0) & Industry Internship Gateway
 node scripts/verify-phase60.mjs
+
+# Phase 61: Smart Campus National Digital Library of India (NDLI) & Institutional Club Gateway
+node scripts/verify-phase61.mjs
 
 # Run production build validation
 npm run build
