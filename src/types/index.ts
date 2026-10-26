@@ -5434,3 +5434,171 @@ export interface NatsSummaryStats {
   certificates: NatsCertificateIssuance[];
 }
 
+// ============================================================================
+// PHASE 61: NATIONAL DIGITAL LIBRARY OF INDIA (NDLI) & INSTITUTIONAL CLUB GATEWAY
+// ============================================================================
+
+export type NdliClubTier =
+  | "Registration Initiated"
+  | "Bronze"
+  | "Silver"
+  | "Gold"
+  | "Diamond";
+
+export type NdliMemberRole =
+  | "Student"
+  | "Faculty"
+  | "Research Scholar"
+  | "Alumni"
+  | "Executive Member";
+
+export type NdliRegistrationStatus =
+  | "Pending Sync"
+  | "Verified Active"
+  | "Suspended"
+  | "Dormant";
+
+export type NdliResourceType =
+  | "Textbook"
+  | "Research Article"
+  | "Thesis & Dissertation"
+  | "Audio/Video Lecture"
+  | "Simulated Experiment"
+  | "Historical Manuscript";
+
+export type NdliDiscipline =
+  | "Computer Science & Engineering"
+  | "Electrical & Electronics"
+  | "Mechanical Engineering"
+  | "Biotechnology & Health"
+  | "Physical Sciences"
+  | "Humanities & Social Sciences"
+  | "Management & Commerce"
+  | "Law & Public Policy";
+
+export type NdliEventCategory =
+  | "Reading Challenge"
+  | "National Quiz"
+  | "Book Review Hackathon"
+  | "Author Interactive Webinar"
+  | "Digital Storytelling"
+  | "Research Methodology Workshop";
+
+export type NdliCertificateType =
+  | "NDLI Club Executive Citation"
+  | "National Reading Champion"
+  | "Knowledge Master Quiz"
+  | "Book Review Distinction"
+  | "Webinar Participation";
+
+export interface NdliInstitutionalClub {
+  id: string;
+  college_id?: string;
+  club_code: string;
+  institution_name: string;
+  passkey: string;
+  registration_date: string;
+  patron_name: string;
+  patron_designation: string;
+  president_name: string;
+  president_designation: string;
+  secretary_name: string;
+  secretary_designation: string;
+  executive_members_count: number;
+  club_tier: NdliClubTier;
+  naac_criterion_score: number;
+  annual_reading_hours: number;
+  total_active_patrons: number;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NdliMemberRegistration {
+  id: string;
+  college_id?: string;
+  member_code: string;
+  user_id: string;
+  full_name: string;
+  email: string;
+  member_role: NdliMemberRole;
+  department: string;
+  ndli_user_id: string;
+  registration_status: NdliRegistrationStatus;
+  reading_hours: number;
+  downloads_count: number;
+  club_events_attended: number;
+  registered_at: string;
+  last_synced_at: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NdliDigitalResource {
+  id: string;
+  college_id?: string;
+  resource_code: string;
+  title: string;
+  author: string;
+  resource_type: NdliResourceType;
+  discipline: NdliDiscipline;
+  source_repository: string;
+  access_url: string;
+  language: string;
+  is_open_access: boolean;
+  downloads_count: number;
+  curated_by: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NdliClubEvent {
+  id: string;
+  college_id?: string;
+  event_code: string;
+  title: string;
+  event_category: NdliEventCategory;
+  description: string;
+  event_date: string;
+  venue: string;
+  registered_participants: number;
+  max_capacity: number;
+  national_rank?: number;
+  status: "Upcoming" | "Ongoing" | "Completed" | "Archived";
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NdliCertificateIssuance {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  recipient_name: string;
+  ndli_user_id: string;
+  certificate_type: NdliCertificateType;
+  event_title: string;
+  issued_on: string;
+  verification_hash: string;
+  qr_payload: string;
+  is_revoked: boolean;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NdliSummaryStats {
+  clubCode: string;
+  clubTier: NdliClubTier;
+  totalMembers: number;
+  activePatrons: number;
+  totalReadingHours: number;
+  totalDownloads: number;
+  curatedResourcesCount: number;
+  completedEventsCount: number;
+  certificatesIssuedCount: number;
+  naacComplianceScore: number;
+  club: NdliInstitutionalClub;
+  members: NdliMemberRegistration[];
+  resources: NdliDigitalResource[];
+  events: NdliClubEvent[];
+  certificates: NdliCertificateIssuance[];
+}
+
