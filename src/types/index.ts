@@ -5602,3 +5602,187 @@ export interface NdliSummaryStats {
   certificates: NdliCertificateIssuance[];
 }
 
+// ============================================================================
+// Phase 62: Smart Campus Smart India Hackathon (SIH 2026) Gateway
+// ============================================================================
+
+export type SihInstitutionalTier =
+  | "Premier Tier-1"
+  | "Tier-2 College"
+  | "Autonomous Institute"
+  | "Deemed University";
+
+export type SihRegistrationStatus =
+  | "Pending Authorization"
+  | "Verified Active"
+  | "Renewal Required";
+
+export type SihCategory = "Software" | "Hardware";
+
+export type SihTheme =
+  | "Smart Automation"
+  | "Clean & Green Tech"
+  | "Agriculture & Rural Tech"
+  | "MedTech / Healthcare"
+  | "Disaster Management"
+  | "Smart Vehicles"
+  | "Robotics & Drones"
+  | "Heritage & Culture"
+  | "Renewable Energy";
+
+export type SihDifficulty =
+  | "Student Standard"
+  | "Advanced"
+  | "Grand Finale Level";
+
+export type SihAcademicYear =
+  | "1st Year"
+  | "2nd Year"
+  | "3rd Year"
+  | "4th Year"
+  | "Postgraduate";
+
+export type SihTeamStatus =
+  | "Draft"
+  | "Registered"
+  | "Internal Hackathon Shortlisted"
+  | "Nominated to National Portal"
+  | "Grand Finale Finalist"
+  | "National Winner";
+
+export type SihJuryRecommendation =
+  | "Nominated for National SIH Portal"
+  | "Runner Up / Waitlisted"
+  | "Campus Honorable Mention"
+  | "Requires Prototype Refinement";
+
+export type SihTrophyTitle =
+  | "1st Prize National Winner (₹1 Lakh)"
+  | "1st Runner Up (₹75,000)"
+  | "Joint Winner (₹1 Lakh)"
+  | "AICTE Special Innovation Citation"
+  | "Grand Finale Finalist Merit";
+
+export type SihFinaleStatus =
+  | "Scheduled"
+  | "Sprint Ongoing"
+  | "Completed & Certified";
+
+export interface SihInstitutionalSpoc {
+  id: string;
+  college_id?: string;
+  spoc_code: string;
+  college_aishe_code: string;
+  college_name: string;
+  spoc_name: string;
+  spoc_designation: string;
+  spoc_email: string;
+  spoc_phone: string;
+  institutional_tier: SihInstitutionalTier;
+  software_teams_quota: number;
+  hardware_teams_quota: number;
+  total_internal_teams: number;
+  nominated_national_teams: number;
+  grand_finale_teams: number;
+  national_trophies_won: number;
+  registration_status: SihRegistrationStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface SihProblemStatement {
+  id: string;
+  college_id?: string;
+  ps_code: string;
+  title: string;
+  description: string;
+  category: SihCategory;
+  theme: SihTheme;
+  organization: string;
+  difficulty: SihDifficulty;
+  is_active: boolean;
+  submission_deadline: string;
+  total_applications: number;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface SihTeamNomination {
+  id: string;
+  college_id?: string;
+  team_code: string;
+  team_name: string;
+  team_leader_name: string;
+  team_leader_email: string;
+  team_leader_apaar_id: string;
+  department: string;
+  academic_year: SihAcademicYear;
+  female_members_count: number;
+  total_members_count: number;
+  internal_mentor_name: string;
+  external_industry_mentor_name: string;
+  ps_code: string;
+  ps_title: string;
+  category: SihCategory;
+  status: SihTeamStatus;
+  dossier_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface SihInternalEvaluation {
+  id: string;
+  college_id?: string;
+  evaluation_code: string;
+  team_code: string;
+  team_name: string;
+  ps_code: string;
+  jury_chair_name: string;
+  jury_panel: string;
+  novelty_score: number;
+  technical_feasibility_score: number;
+  impact_score: number;
+  presentation_prototype_score: number;
+  total_score: number;
+  jury_recommendation: SihJuryRecommendation;
+  remarks: string;
+  evaluated_at: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface SihGrandFinaleDossier {
+  id: string;
+  college_id?: string;
+  dossier_code: string;
+  team_code: string;
+  team_name: string;
+  nodal_center_name: string;
+  nodal_center_state: string;
+  travel_grant_amount: number;
+  prize_awarded_amount: number;
+  national_rank?: number;
+  trophy_title: SihTrophyTitle;
+  qr_payload: string;
+  verification_hash: string;
+  status: SihFinaleStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface SihSummaryStats {
+  spocCode: string;
+  institutionalTier: SihInstitutionalTier;
+  totalInternalTeams: number;
+  nominatedNationalTeams: number;
+  grandFinaleTeams: number;
+  nationalTrophiesWon: number;
+  totalPrizeWon: number;
+  totalTravelGrants: number;
+  femaleParticipationRate: number;
+  spoc: SihInstitutionalSpoc;
+  problemStatements: SihProblemStatement[];
+  teams: SihTeamNomination[];
+  evaluations: SihInternalEvaluation[];
+  finaleDossiers: SihGrandFinaleDossier[];
+}
