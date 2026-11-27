@@ -177,6 +177,9 @@ jobs:
       - name: Verify Phase 61 (National Digital Library of India NDLI Club Gateway)
         run: node scripts/verify-phase61.mjs
 
+      - name: Verify Phase 62 (Smart India Hackathon SIH 2026 Gateway)
+        run: node scripts/verify-phase62.mjs
+
       - name: Verify Master Security & Anti-Injection Suite
         run: node scripts/verify-security.mjs
 
