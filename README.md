@@ -345,6 +345,13 @@ graph TD
 - **National Reading Challenges, Quizzes & Book Review Hackathons**: Campus-wide activities including National Reading Month, All-India Knowledge Master Quizzes, and peer-reviewed book review hackathons with national leaderboard tracking.
 - **Cryptographic QR Credentials & NAAC Criterion 4.2 Compliance**: Verifiable digital citations and certificates of achievement (`CL-NDLI-CERT-2026-XXXX`) with SHA-256 hashes, full NAAC Criterion IV Library Learning Resources accreditation telemetry (98.4% score).
 
+### 51. 🏆 Smart Campus Smart India Hackathon (SIH 2026) & National Innovation Challenge Gateway (Phase 62)
+- **Ministry of Education (MoE) & AICTE Innovation Cell (MIC) Institutional SPOC Gateway**: Formal institutional SPOC governance (`SIH-SPOC-2026-MH419`) managing college quotas (35 Software + 15 Hardware teams), AICTE AISHE accreditation verification, and national portal nomination credentials.
+- **SIH Problem Statements (PS) Repository & Central Repository Explorer**: Multi-theme repository across Smart Automation, Clean & Green Tech, Agriculture & Rural Tech, MedTech, Robotics & Drones, and Disaster Management with live submission countdowns and difficulty tiering.
+- **Institutional Internal Hackathon Team Nominations**: Enforced 6-member cross-functional squad rosters requiring minimum 1 female scholar (mandatory SIH charter rule), APAAR ID synchronization, faculty & industry mentor tagging, and SHA-256 dossier hashes.
+- **Double-Blind Jury Scoring Matrix & Scoring Analytics**: Rigorous evaluation protocol judging novelty (25 pts), technical feasibility (25 pts), real-world impact (25 pts), and prototype / working demo (25 pts) with automated composite recommendations.
+- **Grand Finale Finalist Dossier Vault & Cryptographic Verification**: Dedicated vault tracking 36-hour non-stop hackathon nodal centers, AICTE travel subsidy dispatches (₹10,000/team), trophy classifications (1st Prize ₹1 Lakh Winner, Runner Up, Special Citations), and tamper-evident QR verification payloads.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -561,6 +568,9 @@ node scripts/verify-phase60.mjs
 
 # Phase 61: Smart Campus National Digital Library of India (NDLI) & Institutional Club Gateway
 node scripts/verify-phase61.mjs
+
+# Phase 62: Smart Campus Smart India Hackathon (SIH 2026) & National Innovation Challenge Gateway
+node scripts/verify-phase62.mjs
 
 # Run production build validation
 npm run build
