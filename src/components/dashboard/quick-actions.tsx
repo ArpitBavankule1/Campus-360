@@ -511,6 +511,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
   },
   {
+    title: "Smart India Hackathon (SIH 2026)",
+    description: "MoE MIC national innovation challenge, institutional SPOC nomination, jury evaluation & Grand Finale vault",
+    href: "/sih",
+    icon: Trophy,
+    iconBg: "bg-amber-500/10 dark:bg-amber-500/20",
+    iconColor: "text-amber-600 dark:text-amber-400",
+    badge: "Phase 62",
+    badgeBg: "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",

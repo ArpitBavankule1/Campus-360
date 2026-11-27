@@ -340,6 +340,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 61",
   },
   {
+    title: "Smart India Hackathon (SIH 2026)",
+    href: "/sih",
+    icon: Trophy,
+    badge: "Phase 62",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,
