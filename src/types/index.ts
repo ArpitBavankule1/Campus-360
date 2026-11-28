@@ -5786,3 +5786,164 @@ export interface SihSummaryStats {
   evaluations: SihInternalEvaluation[];
   finaleDossiers: SihGrandFinaleDossier[];
 }
+
+// ============================================================================
+// Phase 63: Smart Campus National Service Scheme (NSS) Gateway
+// ============================================================================
+
+export type NssUnitTier =
+  | "Unit-1 (100 Volunteers)"
+  | "Unit-2 (200 Volunteers)"
+  | "Autonomous Mega Unit (300 Volunteers)";
+
+export type NssRegistrationStatus =
+  | "Active Recognized"
+  | "Renewal Pending"
+  | "Suspended";
+
+export type NssAcademicYear =
+  | "1st Year"
+  | "2nd Year"
+  | "3rd Year"
+  | "4th Year"
+  | "Postgraduate";
+
+export type NssVolunteerStatus =
+  | "Enrolled Active"
+  | "Completed 120h"
+  | "Completed 240h (Eligible for Certificate)"
+  | "Alumni Volunteer";
+
+export type NssActivityCategory =
+  | "Swachh Bharat Cleanliness"
+  | "Tree Plantation Drive"
+  | "Blood Donation Camp"
+  | "Health & Hygiene Awareness"
+  | "Disaster Relief & Aid"
+  | "Voter Awareness & Democracy"
+  | "National Integration & EBSB";
+
+export type NssCertificateType =
+  | "240 Hours Merit Service Certificate"
+  | "Special Camp Completion Certificate"
+  | "Best NSS Volunteer Award"
+  | "Republic Day Parade Camp Citation"
+  | "Blood Donor Savior Medal";
+
+export type NssCertificateStatus = "Issued Active" | "Revoked";
+
+export type NssCampStatus =
+  | "Scheduled"
+  | "Camp in Progress"
+  | "Successfully Completed";
+
+export interface NssInstitutionalUnit {
+  id: string;
+  college_id?: string;
+  unit_code: string;
+  university_affiliation: string;
+  college_name: string;
+  programme_officer_name: string;
+  programme_officer_designation: string;
+  programme_officer_email: string;
+  programme_officer_phone: string;
+  unit_tier: NssUnitTier;
+  sanctioned_volunteer_quota: number;
+  enrolled_volunteers_count: number;
+  adopted_village_name: string;
+  annual_grants_received: number;
+  naac_extension_score: number;
+  registration_status: NssRegistrationStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NssVolunteerEnrollment {
+  id: string;
+  college_id?: string;
+  volunteer_code: string;
+  full_name: string;
+  roll_number: string;
+  department: string;
+  academic_year: NssAcademicYear;
+  email: string;
+  apaar_id: string;
+  blood_group: string;
+  regular_hours_logged: number;
+  special_camp_attended: boolean;
+  special_camp_hours: number;
+  total_service_hours: number;
+  status: NssVolunteerStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NssRegularActivity {
+  id: string;
+  college_id?: string;
+  activity_code: string;
+  title: string;
+  description: string;
+  category: NssActivityCategory;
+  activity_date: string;
+  location: string;
+  service_hours_awarded: number;
+  volunteers_participated: number;
+  beneficiaries_served: number;
+  saplings_planted: number;
+  blood_units_collected: number;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NssSpecialCamp {
+  id: string;
+  college_id?: string;
+  camp_code: string;
+  camp_title: string;
+  adopted_village: string;
+  start_date: string;
+  end_date: string;
+  duration_days: number;
+  camp_theme: string;
+  total_volunteers: number;
+  community_asset_created: string;
+  sanctioned_budget: number;
+  status: NssCampStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NssCertificateIssuance {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  volunteer_code: string;
+  volunteer_name: string;
+  apaar_id: string;
+  certificate_type: NssCertificateType;
+  total_hours_certified: number;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: NssCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NssSummaryStats {
+  unitCode: string;
+  unitTier: NssUnitTier;
+  sanctionedQuota: number;
+  enrolledCount: number;
+  totalServiceHours: number;
+  treesPlanted: number;
+  bloodUnitsCollected: number;
+  specialCampCompletionRate: number;
+  naacExtensionScore: number;
+  unit: NssInstitutionalUnit;
+  volunteers: NssVolunteerEnrollment[];
+  activities: NssRegularActivity[];
+  specialCamps: NssSpecialCamp[];
+  certificates: NssCertificateIssuance[];
+}
