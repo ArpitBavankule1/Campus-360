@@ -521,6 +521,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30",
   },
   {
+    title: "National Service Scheme (NSS)",
+    description: "Ministry of Youth Affairs volunteer units, 120/240h community service, 7-day special residential camps & blood drives",
+    href: "/nss",
+    icon: HeartHandshake,
+    iconBg: "bg-red-500/10 dark:bg-red-500/20",
+    iconColor: "text-red-600 dark:text-red-400",
+    badge: "Phase 63",
+    badgeBg: "bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",

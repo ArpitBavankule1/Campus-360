@@ -346,6 +346,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 62",
   },
   {
+    title: "National Service Scheme (NSS)",
+    href: "/nss",
+    icon: HeartHandshake,
+    badge: "Phase 63",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,
