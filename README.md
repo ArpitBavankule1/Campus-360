@@ -352,6 +352,13 @@ graph TD
 - **Double-Blind Jury Scoring Matrix & Scoring Analytics**: Rigorous evaluation protocol judging novelty (25 pts), technical feasibility (25 pts), real-world impact (25 pts), and prototype / working demo (25 pts) with automated composite recommendations.
 - **Grand Finale Finalist Dossier Vault & Cryptographic Verification**: Dedicated vault tracking 36-hour non-stop hackathon nodal centers, AICTE travel subsidy dispatches (₹10,000/team), trophy classifications (1st Prize ₹1 Lakh Winner, Runner Up, Special Citations), and tamper-evident QR verification payloads.
 
+### 52. 🤝 Smart Campus National Service Scheme (NSS) & Youth Social Action Gateway (Phase 63)
+- **Ministry of Youth Affairs & Sports NSS Institutional Unit**: Formal unit recognition (`NSS-UNIT-MH-2026-419`) under university affiliation with 200 sanctioned volunteer quota, Programme Officer oversight, annual administrative grants, and Shivaji Nagar adopted village telemetry.
+- **Volunteer Service Hours Ledger (120h Regular + 120h Special Camp)**: Centralized volunteer directory tracking real-time community engagement, blood group registries, APAAR ID synchronization, and automatic 240-hour certificate eligibility gating.
+- **Regular Activities & Flagship Social Drives**: Multi-domain project execution logging Swachh Bharat cleanliness, Harit Vriksharopan tree plantation (750+ saplings), mega voluntary blood donation drives (284 units collected), electoral literacy, and Ek Bharat Shreshtha Bharat (EBSB) youth cultural immersion.
+- **7-Day Special Annual Residential Village Immersion Camps**: Full lifecycle planning for 7-day village camps focused on Jal Shakti check dam desilting, rural drainage sanitation repair, and digital village literacy with allocated GoI camp budgets.
+- **Verifiable Credentials & NAAC Criterion 3.6 Extension Compliance**: Automated issuance of official 240-Hour Merit Service Certificates, Best Volunteer Awards, and Blood Donor Savior Medals with SHA-256 cryptographic verification hashes and 98.6% NAAC Criterion 3.6 extension telemetry score.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -571,6 +578,9 @@ node scripts/verify-phase61.mjs
 
 # Phase 62: Smart Campus Smart India Hackathon (SIH 2026) & National Innovation Challenge Gateway
 node scripts/verify-phase62.mjs
+
+# Phase 63: Smart Campus National Service Scheme (NSS) & Youth Social Action Gateway
+node scripts/verify-phase63.mjs
 
 # Run production build validation
 npm run build
