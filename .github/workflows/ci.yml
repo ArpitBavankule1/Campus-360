@@ -183,6 +183,12 @@ jobs:
       - name: Verify Phase 63 (National Service Scheme NSS Gateway)
         run: node scripts/verify-phase63.mjs
 
+      - name: Verify Phase 64 (National Scholarship Portal NSP 2.0 Gateway)
+        run: node scripts/verify-phase64.mjs
+
+      - name: Run Unit, Integration & Concurrency Test Suites
+        run: npm test
+
       - name: Verify Master Security & Anti-Injection Suite
         run: node scripts/verify-security.mjs
 
