@@ -4,9 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node scripts/test-unit.mjs && node scripts/test-integration.mjs && node scripts/test-concurrency-load.mjs",
+    "test:unit": "node scripts/test-unit.mjs",
+    "test:integration": "node scripts/test-integration.mjs",
+    "test:load": "node scripts/test-concurrency-load.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
