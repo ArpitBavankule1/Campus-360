@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { LocationRow } from "@/lib/supabase/queries";
-import "leaflet/dist/leaflet.css";
 
 interface CampusMapProps {
   locations: LocationRow[];
@@ -24,6 +23,13 @@ export function CampusMap({
 
   useEffect(() => {
     setIsMounted(true);
+    if (typeof document !== "undefined" && !document.getElementById("leaflet-style")) {
+      const link = document.createElement("link");
+      link.id = "leaflet-style";
+      link.rel = "stylesheet";
+      link.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      document.head.appendChild(link);
+    }
   }, []);
 
   useEffect(() => {
