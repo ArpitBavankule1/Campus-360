@@ -531,6 +531,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-red-500/15 text-red-600 dark:text-red-400 border-red-500/30",
   },
   {
+    title: "National Scholarship Portal (NSP)",
+    description: "NSP 2.0 Central & AICTE scholarships, Pragati/Saksham/Swanath/CSSS, FaceRD verification & PFMS DBT disbursements",
+    href: "/nsp",
+    icon: GraduationCap,
+    iconBg: "bg-blue-500/10 dark:bg-blue-500/20",
+    iconColor: "text-blue-600 dark:text-blue-400",
+    badge: "Phase 64",
+    badgeBg: "bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",

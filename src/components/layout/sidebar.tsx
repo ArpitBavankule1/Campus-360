@@ -352,6 +352,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 63",
   },
   {
+    title: "National Scholarship Portal (NSP)",
+    href: "/nsp",
+    icon: GraduationCap,
+    badge: "Phase 64",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,
