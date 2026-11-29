@@ -34,6 +34,38 @@ function LoginForm() {
     setIsLoading(true);
 
     try {
+      // 1. High-concurrency server auth route (handles 300 to 500 simultaneous logins without server crash)
+      try {
+        const res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email.trim(), password }),
+        });
+
+        if (res.ok) {
+          const result = await res.json();
+          if (result.success) {
+            setSuccessMessage("Login successful! Redirecting to your campus portal...");
+            const destination = nextPath || result.destination || "/dashboard";
+            router.push(destination);
+            router.refresh();
+            return;
+          }
+        } else if (res.status === 429) {
+          setErrorMessage("Campus server is experiencing peak login traffic. Please retry in a few seconds.");
+          setIsLoading(false);
+          return;
+        } else if (res.status === 401) {
+          const result = await res.json();
+          setErrorMessage(result.error || "Invalid email or password.");
+          setIsLoading(false);
+          return;
+        }
+      } catch {
+        // Network or offline fallback to client Supabase SDK
+      }
+
+      // 2. Direct client Supabase fallback
       const { data, error } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,

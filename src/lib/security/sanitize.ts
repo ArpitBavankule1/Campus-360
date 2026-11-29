@@ -60,8 +60,9 @@ export function sanitizeInput(
   if (input === null || input === undefined) return "";
   const str = String(input).trim();
 
-  // Strip dangerous HTML tags
+  // Strip script tags and content, then remaining dangerous HTML tags
   const sanitized = str
+    .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, "")
     .replace(/<[^>]*>?/gm, "")
     .replace(/javascript:/gi, "")
     .replace(/on\w+=/gi, "");
