@@ -5947,3 +5947,148 @@ export interface NssSummaryStats {
   specialCamps: NssSpecialCamp[];
   certificates: NssCertificateIssuance[];
 }
+
+// ============================================================================
+// Phase 64: Smart Campus National Scholarship Portal (NSP 2.0) Gateway
+// ============================================================================
+
+export type NspInstitutionalTier =
+  | "Premier Tier-1"
+  | "Tier-2 College"
+  | "Autonomous Institute"
+  | "Deemed University";
+
+export type NspRegistrationStatus =
+  | "Pending Authorization"
+  | "Verified Active"
+  | "Renewal Required";
+
+export type NspAcademicYear =
+  | "1st Year"
+  | "2nd Year"
+  | "3rd Year"
+  | "4th Year"
+  | "Postgraduate";
+
+export type NspSchemeCategory =
+  | "Girls In STEM (AICTE Pragati)"
+  | "Differently-Abled (AICTE Saksham)"
+  | "Orphan / Martyr Wards (AICTE Swanath)"
+  | "Central Sector Scheme (CSSS)"
+  | "Post-Matric SC/ST/OBC Welfare"
+  | "Merit-cum-Means Minority";
+
+export type NspVerificationStage =
+  | "Application Submitted"
+  | "College Level Verified"
+  | "State Nodal Approved"
+  | "Ministry Sanctioned"
+  | "PFMS DBT Disbursed";
+
+export type NspPfmsStatus =
+  | "Payment Initiated"
+  | "Credited via PFMS DBT"
+  | "Aadhaar Seeding Failure";
+
+export type NspCertificateStatus = "Issued Active" | "Revoked";
+
+export interface NspInstitutionalProfile {
+  id: string;
+  college_id?: string;
+  college_aishe_code: string;
+  college_name: string;
+  nodal_officer_name: string;
+  nodal_officer_designation: string;
+  nodal_officer_email: string;
+  nodal_officer_phone: string;
+  institutional_tier: NspInstitutionalTier;
+  total_applications_verified: number;
+  total_disbursed_amount: number;
+  naac_criterion_5_1_score: number;
+  registration_status: NspRegistrationStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NspScholarshipScheme {
+  id: string;
+  college_id?: string;
+  scheme_code: string;
+  scheme_name: string;
+  ministry_department: string;
+  category: NspSchemeCategory;
+  annual_grant_per_student: number;
+  application_deadline: string;
+  is_active: boolean;
+  total_beneficiaries_enrolled: number;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NspStudentApplication {
+  id: string;
+  college_id?: string;
+  application_id: string;
+  student_name: string;
+  roll_number: string;
+  department: string;
+  academic_year: NspAcademicYear;
+  apaar_id: string;
+  scheme_code: string;
+  scheme_name: string;
+  parental_annual_income: number;
+  aadhaar_seeded_bank_name: string;
+  biometric_facerd_verified: boolean;
+  verification_stage: NspVerificationStage;
+  dossier_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NspPfmsDbtDisbursement {
+  id: string;
+  college_id?: string;
+  transaction_id: string;
+  application_id: string;
+  student_name: string;
+  utr_number: string;
+  disbursed_amount: number;
+  disbursement_date: string;
+  central_share_amount: number;
+  state_share_amount: number;
+  pfms_status: NspPfmsStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NspComplianceCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  application_id: string;
+  student_name: string;
+  apaar_id: string;
+  scheme_name: string;
+  academic_session: string;
+  total_scholarship_amount: number;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: NspCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NspSummaryStats {
+  collegeAisheCode: string;
+  institutionalTier: NspInstitutionalTier;
+  totalVerified: number;
+  totalDisbursedAmount: number;
+  naacCriterionScore: number;
+  activeSchemesCount: number;
+  profile: NspInstitutionalProfile;
+  schemes: NspScholarshipScheme[];
+  applications: NspStudentApplication[];
+  disbursements: NspPfmsDbtDisbursement[];
+  certificates: NspComplianceCertificate[];
+}
