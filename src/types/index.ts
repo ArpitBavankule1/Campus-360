@@ -6092,3 +6092,190 @@ export interface NspSummaryStats {
   disbursements: NspPfmsDbtDisbursement[];
   certificates: NspComplianceCertificate[];
 }
+
+// ============================================================================
+// Phase 65: Smart Campus National Cadet Corps (NCC) & Defence Youth Wing Gateway
+// ============================================================================
+
+export type NccWingType =
+  | "Army Wing"
+  | "Naval Wing"
+  | "Air Wing"
+  | "Composite Tri-Service";
+
+export type NccUnitStatus =
+  | "Active Commissioned"
+  | "Inspection Scheduled"
+  | "Renewal Pending";
+
+export type NccCadetDivision =
+  | "Senior Division (SD)"
+  | "Senior Wing (SW)";
+
+export type NccCadetRank =
+  | "Cadet"
+  | "Lance Corporal (L/Cpl)"
+  | "Corporal (Cpl)"
+  | "Sergeant (Sgt)"
+  | "Company Quarter Master Sergeant (CQMS)"
+  | "Under Officer (UO)"
+  | "Senior Under Officer (SUO)";
+
+export type NccAcademicYear =
+  | "1st Year"
+  | "2nd Year"
+  | "3rd Year"
+  | "4th Year"
+  | "Postgraduate";
+
+export type NccCadetStatus =
+  | "Active Cadet"
+  | "RDC Contingent"
+  | "B-Cert Qualified"
+  | "C-Cert Alumni";
+
+export type NccTrainingCategory =
+  | "Drill & Ceremonial Parade"
+  | "Weapon Training (.22 Rifle Firing)"
+  | "Map Reading & Field Craft"
+  | "Disaster Management & First Aid"
+  | "Social Service & Community Action"
+  | "Obstacle Course & Physical Fitness";
+
+export type NccCampType =
+  | "Annual Training Camp (ATC)"
+  | "Combined Annual Training Camp (CATC)"
+  | "Republic Day Camp (RDC Delhi)"
+  | "Thal Sainik Camp (TSC)"
+  | "Ek Bharat Shreshtha Bharat (EBSB)"
+  | "National Integration Camp (NIC)";
+
+export type NccCampStatus = "Completed" | "Ongoing" | "Scheduled";
+
+export type NccCertificateType =
+  | "NCC B Certificate"
+  | "NCC C Certificate"
+  | "RDC Rajpath Contingent Citation"
+  | "Best Cadet Directorate Medal";
+
+export type NccCertificateGrade = "Alpha (A)" | "Bravo (B)" | "Charlie (C)";
+
+export type NccCertificateStatus = "Issued Active" | "Revoked";
+
+export interface NccBattalionUnit {
+  id: string;
+  college_id?: string;
+  unit_code: string;
+  college_name: string;
+  battalion_name: string;
+  directorate_name: string;
+  wing_type: NccWingType;
+  ano_name: string;
+  ano_rank: string;
+  ano_email: string;
+  ano_phone: string;
+  sanctioned_cadet_strength: number;
+  enrolled_cadets_count: number;
+  annual_parade_attendance_rate: number;
+  naac_extension_score: number;
+  unit_status: NccUnitStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NccCadetEnrollment {
+  id: string;
+  college_id?: string;
+  regimental_number: string;
+  full_name: string;
+  rank: NccCadetRank;
+  division: NccCadetDivision;
+  wing: NccWingType;
+  department: string;
+  academic_year: NccAcademicYear;
+  apaar_id: string;
+  blood_group: string;
+  parades_attended: number;
+  parades_total: number;
+  attendance_pct: number;
+  eligible_for_b_cert: boolean;
+  eligible_for_c_cert: boolean;
+  status: NccCadetStatus;
+  dossier_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NccParadeTraining {
+  id: string;
+  college_id?: string;
+  parade_code: string;
+  title: string;
+  category: NccTrainingCategory;
+  parade_date: string;
+  parade_ground: string;
+  instructor_name: string;
+  cadets_present: number;
+  drill_hours_awarded: number;
+  remarks?: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NccNationalCamp {
+  id: string;
+  college_id?: string;
+  camp_code: string;
+  camp_title: string;
+  camp_type: NccCampType;
+  location: string;
+  start_date: string;
+  end_date: string;
+  duration_days: number;
+  cadets_nominated: number;
+  sanctioned_messing_grant: number;
+  medal_tally_notes?: string;
+  status: NccCampStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NccCertificateExamination {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  regimental_number: string;
+  cadet_name: string;
+  apaar_id: string;
+  certificate_type: NccCertificateType;
+  exam_year: string;
+  grading: NccCertificateGrade;
+  written_marks: number;
+  practical_drill_marks: number;
+  total_score: number;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: NccCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NccSummaryStats {
+  unitCode: string;
+  battalionName: string;
+  wingType: NccWingType;
+  enrolledCadets: number;
+  sanctionedStrength: number;
+  paradeAttendanceRate: number;
+  totalDrillHours: number;
+  bCertEligibleCount: number;
+  cCertEligibleCount: number;
+  completedCampsCount: number;
+  naacExtensionScore: number;
+  unit: NccBattalionUnit;
+  cadets: NccCadetEnrollment[];
+  parades: NccParadeTraining[];
+  camps: NccNationalCamp[];
+  certificates: NccCertificateExamination[];
+}
