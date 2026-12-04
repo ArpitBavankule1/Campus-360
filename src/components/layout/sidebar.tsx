@@ -358,6 +358,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 64",
   },
   {
+    title: "National Cadet Corps (NCC)",
+    href: "/ncc",
+    icon: ShieldCheck,
+    badge: "Phase 65",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,

@@ -541,6 +541,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-blue-500/15 text-blue-600 dark:text-blue-400 border-blue-500/30",
   },
   {
+    title: "National Cadet Corps (NCC)",
+    description: "Ministry of Defence Army/Naval/Air Wing company, .22 Rifle firing drills, RDC Delhi camps & B/C-Certificate vault",
+    href: "/ncc",
+    icon: ShieldCheck,
+    iconBg: "bg-emerald-500/10 dark:bg-emerald-500/20",
+    iconColor: "text-emerald-600 dark:text-emerald-400",
+    badge: "Phase 65",
+    badgeBg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",

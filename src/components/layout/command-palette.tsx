@@ -166,6 +166,7 @@ export function CommandPalette() {
     { id: "p-sih", title: "Smart India Hackathon (SIH 2026) Gateway", subtitle: "MoE MIC national innovation challenge, institutional SPOC nomination, jury evaluation & Grand Finale vault", category: "Navigation", href: "/sih", icon: Trophy },
     { id: "p-nss", title: "National Service Scheme (NSS) Youth Gateway", subtitle: "Ministry of Youth Affairs volunteer units, 120/240h community service, 7-day special camps & NAAC 3.6", category: "Navigation", href: "/nss", icon: HeartHandshake },
     { id: "p-nsp", title: "National Scholarship Portal (NSP 2.0) & DBT Gateway", subtitle: "Ministry of Education & AICTE welfare scholarships, Pragati/Saksham/Swanath/CSSS, FaceRD biometrics & PFMS DBT disbursements", category: "Navigation", href: "/nsp", icon: GraduationCap },
+    { id: "p-ncc", title: "National Cadet Corps (NCC) & Defence Wing Gateway", subtitle: "Ministry of Defence Army/Naval/Air Wing battalion, parade drills, .22 firing, RDC camps & B/C-Certificates", category: "Navigation", href: "/ncc", icon: ShieldCheck },
     { id: "p-explore", title: "Campus Explorer", subtitle: "Directory of buildings & facilities", category: "Navigation", href: "/explore", icon: Compass },
     { id: "p-map", title: "Interactive 3D Campus Map", subtitle: "Real-time geographical pinpoints", category: "Navigation", href: "/map", icon: MapPin },
     { id: "p-time", title: "Class Timetable", subtitle: "Day-wise lecture routines", category: "Navigation", href: "/timetable", icon: CalendarDays },
