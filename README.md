@@ -372,6 +372,13 @@ graph TD
 - **High-Throughput Authentication Gateway (`/api/auth/login`)**: Production-hardened auth pipeline with SQL injection and XSS defenses, in-memory institutional demo credentials bypass, circuit breaker fallback, and sub-millisecond execution.
 - **Tested Under 500 Simultaneous Student Logins**: Verified via automated load simulation test (`scripts/test-concurrency-load.mjs`), processing 500 concurrent student logins in 270ms (~1,852 req/s) with 0 dropped requests and only +1 MB memory delta.
 
+### 55. 🎖️ Smart Campus National Cadet Corps (NCC), Defence Youth Wing & Institutional Battalion Gateway (Phase 65)
+- **Ministry of Defence DGNCC Institutional Company**: Formal company recognition (`1-MAH-ENGR-COY-2026`) under `1 Maharashtra Engineer Regiment NCC` with 160 sanctioned cadet strength, Associate NCC Officer (ANO) oversight, and Army/Naval/Air Wing telemetry.
+- **Regimental Cadet Nominal Roll & Rank Progression**: Centralized cadet enrollment ledger (`MH/SD|SW/YY/ENGR/XXXXXX`) tracking SUO, UO, CQMS, Sergeant, Corporal, and Lance Corporal ranks, APAAR ID synchronization, blood groups, and automatic 75% B/C-Certificate attendance gating.
+- **Parades, .22 Rifle Firing & NDRF Readiness Drills**: Full drill logbook tracking Ceremonial Guard of Honour, .22 Deluxe Rifle grouping/zeroing, Prismatic Compass map reading, and joint NDRF disaster rescue drills with cadet-hour accumulation.
+- **National Camps & Republic Day Contingent (RDC / TSC / CATC)**: Camp management covering Combined Annual Training Camps (CATC), All India Thal Sainik Camp (TSC), and Kartavya Path Republic Day Camp (RDC Delhi) nominations, messing grants, and medal tallies.
+- **Cryptographic 'B' & 'C' Certificate Examination Vault**: Verifiable Alpha/Bravo/Charlie graded credentials (`NCC-C-CERT-2026-XXXX`) with written + drill score breakdowns, SHA-256 verification digests, and QR payload seals for SSB Armed Forces exemptions.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -597,6 +604,9 @@ node scripts/verify-phase63.mjs
 
 # Phase 64: Smart Campus National Scholarship Portal (NSP 2.0) & Central Welfare DBT Gateway
 node scripts/verify-phase64.mjs
+
+# Phase 65: Smart Campus National Cadet Corps (NCC), Defence Youth Wing & Battalion Gateway
+node scripts/verify-phase65.mjs
 
 # Run Unit, Integration & Concurrency Test Suites (300-500 students load simulation)
 npm test
