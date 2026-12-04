@@ -186,6 +186,9 @@ jobs:
       - name: Verify Phase 64 (National Scholarship Portal NSP 2.0 Gateway)
         run: node scripts/verify-phase64.mjs
 
+      - name: Verify Phase 65 (National Cadet Corps NCC Gateway)
+        run: node scripts/verify-phase65.mjs
+
       - name: Run Unit, Integration & Concurrency Test Suites
         run: npm test
 
