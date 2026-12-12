@@ -6279,3 +6279,193 @@ export interface NccSummaryStats {
   camps: NccNationalCamp[];
   certificates: NccCertificateExamination[];
 }
+
+// ============================================================================
+// Phase 66: Smart Campus Skill India Digital Hub (SIDH), NCVET & NSQF
+// Vocational Skill Credit Gateway
+// ============================================================================
+
+export type SidhAccreditationTier =
+  | "Grade A+ Skill Hub (PMKVY 4.0)"
+  | "NSDC Star Training Partner"
+  | "AICTE-KARMA Nodal Center"
+  | "Provisional Skill Hub";
+
+export type SidhHubStatus =
+  | "Active NCVET Accredited"
+  | "Inspection Scheduled"
+  | "Renewal Pending";
+
+export type SidhSectorCouncil =
+  | "IT-ITeS Sector Skill Council NASSCOM"
+  | "Electronics Sector Skills Council (ESSCI)"
+  | "Automotive Skills Development Council (ASDC)"
+  | "Skill Council for Green Jobs (SCGJ)"
+  | "Banking, Financial Services & Insurance (BFSI)"
+  | "Capital Goods & Strategic Skill Council";
+
+export type SidhSchemeType =
+  | "PMKVY 4.0 (Skill Hub)"
+  | "NEP 2020 Skill Enhancement (SEC)"
+  | "NAPS Embedded Apprenticeship"
+  | "FutureSkills PRIME (MeitY-NASSCOM)";
+
+export type SidhNsqfLevel =
+  | "Level 4.5"
+  | "Level 5.0"
+  | "Level 5.5"
+  | "Level 6.0"
+  | "Level 6.5"
+  | "Level 7.0"
+  | "Level 8.0";
+
+export type SidhCourseStatus =
+  | "Active Cohort"
+  | "Assessment Ready"
+  | "Completed"
+  | "Upcoming";
+
+export type SidhAcademicYear =
+  | "1st Year"
+  | "2nd Year"
+  | "3rd Year"
+  | "4th Year"
+  | "Postgraduate";
+
+export type SidhLearnerStatus =
+  | "In Training"
+  | "OJT Placement"
+  | "Assessment Ready"
+  | "NSQF Certified";
+
+export type SidhAssessmentStatus =
+  | "Completed"
+  | "Proctoring Live"
+  | "Scheduled";
+
+export type SidhCertificateGrade =
+  | "Distinction (O)"
+  | "First Class (A+)"
+  | "Competent (A)";
+
+export type SidhCertificateStatus = "Issued Active" | "Revoked";
+
+export interface SidhSkillHubProfile {
+  id: string;
+  college_id?: string;
+  hub_code: string;
+  college_name: string;
+  aishe_code: string;
+  nsdc_partner_id: string;
+  ncvet_accreditation_tier: SidhAccreditationTier;
+  nodal_officer_name: string;
+  nodal_officer_email: string;
+  nodal_officer_phone: string;
+  sanctioned_intake: number;
+  active_learners_count: number;
+  placement_rate_pct: number;
+  naac_vocational_score: number;
+  hub_status: SidhHubStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface SidhNsqfCourse {
+  id: string;
+  college_id?: string;
+  qp_code: string;
+  course_title: string;
+  sector_council: SidhSectorCouncil;
+  scheme_type: SidhSchemeType;
+  nsqf_level: SidhNsqfLevel;
+  theory_hours: number;
+  practical_ojt_hours: number;
+  abc_credits: 2 | 3 | 4 | 6;
+  enrolled_learners: number;
+  lead_trainer_name: string;
+  batch_status: SidhCourseStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface SidhLearnerEnrollment {
+  id: string;
+  college_id?: string;
+  sidh_learner_id: string;
+  full_name: string;
+  apaar_id: string;
+  department: string;
+  academic_year: SidhAcademicYear;
+  qp_code: string;
+  course_title: string;
+  nsqf_level: SidhNsqfLevel;
+  ekyc_verified: boolean;
+  hours_completed: number;
+  hours_required: number;
+  completion_pct: number;
+  abc_credits_earned: number;
+  status: SidhLearnerStatus;
+  dossier_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface SidhAssessmentBatch {
+  id: string;
+  college_id?: string;
+  batch_code: string;
+  qp_code: string;
+  course_title: string;
+  assessing_body: string;
+  assessor_name: string;
+  assessment_date: string;
+  candidates_appeared: number;
+  candidates_passed: number;
+  pass_rate_pct: number;
+  avg_score_pct: number;
+  status: SidhAssessmentStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface SidhSkillCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  sidh_learner_id: string;
+  learner_name: string;
+  apaar_id: string;
+  qp_code: string;
+  course_title: string;
+  nsqf_level: SidhNsqfLevel;
+  abc_credits_banked: number;
+  theory_score: number;
+  practical_viva_score: number;
+  total_score: number;
+  grade: SidhCertificateGrade;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: SidhCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface SidhSummaryStats {
+  hubCode: string;
+  nsdcPartnerId: string;
+  accreditationTier: SidhAccreditationTier;
+  activeLearners: number;
+  sanctionedIntake: number;
+  placementRatePct: number;
+  totalTrainingHours: number;
+  totalAbcCreditsBanked: number;
+  avgAssessmentPassRate: number;
+  activeCoursesCount: number;
+  naacVocationalScore: number;
+  hub: SidhSkillHubProfile;
+  courses: SidhNsqfCourse[];
+  learners: SidhLearnerEnrollment[];
+  assessments: SidhAssessmentBatch[];
+  certificates: SidhSkillCertificate[];
+}
