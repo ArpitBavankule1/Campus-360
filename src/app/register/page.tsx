@@ -17,6 +17,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/auth/session";
 import { APP_NAME } from "@/lib/constants";
 
 interface CollegeOption {
@@ -106,8 +107,10 @@ export default function RegisterPage() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-  // Fetch colleges from database on load
+  // Fetch colleges from database on load only when Supabase is live
   useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+
     async function loadCollegesAndDepartments() {
       try {
         const { data: cols } = await supabase
@@ -134,7 +137,7 @@ export default function RegisterPage() {
     }
 
     loadCollegesAndDepartments();
-  }, []);
+  }, [supabase]);
 
   // Filter departments for selected college
   const filteredDepartments = departments.filter((d) => d.college_id === collegeId);
@@ -151,54 +154,57 @@ export default function RegisterPage() {
       return;
     }
 
+    const activeDeptId =
+      filteredDepartments.some((d) => d.id === departmentId)
+        ? departmentId
+        : filteredDepartments[0]?.id || null;
+
     try {
-      const { data, error } = await supabase.auth.signUp({
-        email: email.trim(),
-        password,
-        options: {
-          data: {
-            full_name: fullName.trim(),
-            college_id: collegeId,
-            department_id: departmentId || null,
-            student_id: studentId.trim(),
-            year: parseInt(year, 10),
-            division: division.trim().toUpperCase(),
-            role: "student",
-          },
-        },
+      const res = await fetch("/api/auth/register", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          full_name: fullName.trim(),
+          email: email.trim(),
+          password,
+          college_id: collegeId,
+          department_id: activeDeptId,
+          student_id: studentId.trim(),
+          year: parseInt(year, 10),
+          division: division.trim().toUpperCase(),
+        }),
       });
 
-      if (error) {
-        setErrorMessage(error.message || "Registration failed.");
+      const result = await res.json().catch(() => ({}));
+
+      if (!res.ok || !result.success) {
+        setErrorMessage(result.error || "Registration failed. Please check your details and try again.");
         setIsLoading(false);
         return;
       }
 
-      if (data.user) {
-        // If email confirmation is required by Supabase project settings
-        if (data.user.identities && data.user.identities.length === 0) {
-          setErrorMessage("An account with this email already exists. Try signing in.");
-          setIsLoading(false);
-          return;
-        }
+      window.dispatchEvent(new Event("campus-auth-changed"));
 
-        if (data.session) {
-          // Direct login success
-          setSuccessMessage("Account created successfully! Redirecting to student dashboard...");
-          setTimeout(() => {
-            router.push("/dashboard");
-            router.refresh();
-          }, 1500);
-        } else {
-          // Email confirmation pending
-          setSuccessMessage(
+      if (result.sessionActive) {
+        setSuccessMessage(
+          result.message || "Account created successfully! Redirecting to student dashboard..."
+        );
+        setTimeout(() => {
+          router.push(result.destination || "/dashboard");
+          router.refresh();
+        }, 900);
+      } else {
+        setSuccessMessage(
+          result.message ||
             "Account registered successfully! Please check your email inbox to confirm your account, then sign in."
-          );
-          setIsLoading(false);
-        }
+        );
+        setIsLoading(false);
       }
     } catch (err) {
-      const message = err instanceof Error ? err.message : "An unexpected registration error occurred.";
+      const message =
+        err instanceof Error && err.message !== "Failed to fetch"
+          ? err.message
+          : "Unable to reach registration server. Please verify the app server is running and try again.";
       setErrorMessage(message);
       setIsLoading(false);
     }

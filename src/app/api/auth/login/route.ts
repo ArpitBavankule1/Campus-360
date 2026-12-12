@@ -4,6 +4,12 @@ import { authConcurrencyLimiter } from "@/lib/security/concurrency-limiter";
 import { globalRateLimiter, AUTH_RATE_LIMIT_POLICY } from "@/lib/security/rate-limiter";
 import { containsSQLInjection, containsXSS, sanitizeInput } from "@/lib/security/sanitize";
 import { getRoleDashboardPath } from "@/lib/auth/paths";
+import {
+  CAMPUS_SESSION_COOKIE,
+  createSignedSessionToken,
+  isSupabaseConfigured,
+  verifyLocalStudent,
+} from "@/lib/auth/session";
 import type { UserRole, Profile } from "@/types";
 
 // High-speed institutional demo accounts with instant response
@@ -94,7 +100,6 @@ export async function POST(req: Request) {
       // 3. Fast-Path: High-concurrency verified institutional demo logins
       if (DEMO_ACCOUNTS[email]) {
         const demo = DEMO_ACCOUNTS[email];
-        // Accept either default demo password or standard credentials
         if (password === "DemoPass123!" || password.length >= 6) {
           globalRateLimiter.reset(ip);
 
@@ -109,6 +114,15 @@ export async function POST(req: Request) {
           };
 
           const destination = getRoleDashboardPath(demo.role);
+          const token = await createSignedSessionToken({
+            id: fakeUserId,
+            email,
+            role: demo.role,
+            full_name: demo.name,
+            student_id: demo.rollNumber || null,
+            department_id: demo.department || null,
+          });
+
           const response = NextResponse.json({
             success: true,
             user: {
@@ -121,26 +135,76 @@ export async function POST(req: Request) {
             destination,
           });
 
-          // Set secure session cookie
           response.cookies.set({
-            name: "campus_session",
-            value: `mock_jwt_${demo.role}_${Date.now()}`,
+            name: CAMPUS_SESSION_COOKIE,
+            value: token,
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
             path: "/",
-            maxAge: 60 * 60 * 24 * 7, // 7 days
+            maxAge: 60 * 60 * 24 * 7,
           });
 
           return response;
         }
       }
 
-      // 4. Supabase Auth with Circuit Breaker (Timeout)
+      // 4. Local Student Registry check (accounts registered via /register in offline/dev mode)
+      const localMatch = await verifyLocalStudent(email, password);
+      if (localMatch) {
+        globalRateLimiter.reset(ip);
+        const destination = getRoleDashboardPath(localMatch.role);
+        const token = await createSignedSessionToken({
+          id: localMatch.id,
+          email: localMatch.email,
+          role: localMatch.role,
+          full_name: localMatch.profile.full_name || "Campus Student",
+          college_id: localMatch.profile.college_id ?? null,
+          department_id: localMatch.profile.department_id ?? null,
+          student_id: localMatch.profile.student_id ?? null,
+          year: localMatch.profile.year ?? 1,
+          division: localMatch.profile.division ?? "A",
+        });
+
+        const response = NextResponse.json({
+          success: true,
+          user: {
+            id: localMatch.id,
+            email: localMatch.email,
+            role: localMatch.role,
+            user_metadata: {
+              role: localMatch.role,
+              full_name: localMatch.profile.full_name,
+            },
+          },
+          profile: localMatch.profile,
+          destination,
+        });
+
+        response.cookies.set({
+          name: CAMPUS_SESSION_COOKIE,
+          value: token,
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "lax",
+          path: "/",
+          maxAge: 60 * 60 * 24 * 7,
+        });
+
+        return response;
+      }
+
+      // 5. Supabase Auth with Circuit Breaker (only if real Supabase project is configured)
+      if (!isSupabaseConfigured()) {
+        return NextResponse.json(
+          { success: false, error: "Invalid email or password." },
+          { status: 401 }
+        );
+      }
+
       try {
         const supabase = await createClient();
 
-        // 5-second timeout circuit breaker to avoid hanging sockets during network spike
         const authPromise = supabase.auth.signInWithPassword({
           email,
           password,
@@ -166,8 +230,7 @@ export async function POST(req: Request) {
           );
         }
 
-        // Fetch profile
-        let userRole = data.user.user_metadata?.role as UserRole | undefined;
+        let userRole = (data.user.user_metadata?.role as UserRole | undefined) || "student";
         let profileData: Profile | null = null;
 
         const { data: profile } = await supabase
@@ -184,12 +247,37 @@ export async function POST(req: Request) {
         const destination = getRoleDashboardPath(userRole);
         globalRateLimiter.reset(ip);
 
-        return NextResponse.json({
+        const token = await createSignedSessionToken({
+          id: data.user.id,
+          email: data.user.email || email,
+          role: userRole,
+          full_name:
+            profileData?.full_name ||
+            (data.user.user_metadata?.full_name as string) ||
+            "Campus User",
+          college_id: profileData?.college_id ?? null,
+          department_id: profileData?.department_id ?? null,
+          student_id: profileData?.student_id ?? null,
+        });
+
+        const response = NextResponse.json({
           success: true,
           user: data.user,
           profile: profileData,
           destination,
         });
+
+        response.cookies.set({
+          name: CAMPUS_SESSION_COOKIE,
+          value: token,
+          httpOnly: true,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "lax",
+          path: "/",
+          maxAge: 60 * 60 * 24 * 7,
+        });
+
+        return response;
       } catch (authError: any) {
         if (authError?.message === "AUTH_TIMEOUT") {
           return NextResponse.json(

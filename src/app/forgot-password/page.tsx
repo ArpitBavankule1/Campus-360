@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/auth/session";
 import { APP_NAME } from "@/lib/constants";
 
 export default function ForgotPasswordPage() {
@@ -25,6 +26,14 @@ export default function ForgotPasswordPage() {
     setIsLoading(true);
 
     try {
+      if (!isSupabaseConfigured()) {
+        setSuccessMessage(
+          "Institutional demo/local mode is active. Please register a new account or sign in with demo credentials (DemoPass123!)."
+        );
+        setIsLoading(false);
+        return;
+      }
+
       const origin = window.location.origin;
       const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
         redirectTo: `${origin}/reset-password`,

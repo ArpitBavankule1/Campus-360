@@ -1,9 +1,10 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useState, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import type { User } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/auth/session";
 import type { Profile, UserRole } from "@/types";
 import { getRoleDashboardPath } from "@/lib/auth/paths";
 
@@ -32,91 +33,92 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const supabase = createClient();
 
-  const fetchProfile = async (userId: string) => {
+  const loadSession = useCallback(async () => {
     try {
-      const { data, error } = await supabase
-        .from("profiles")
-        .select("*")
-        .eq("id", userId)
-        .single();
-
-      if (!error && data) {
-        setProfile(data as unknown as Profile);
-      } else {
-        setProfile(null);
+      // 1. Check unified server session (/api/auth/session) first
+      const res = await fetch("/api/auth/session", { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data.authenticated && data.user) {
+          setUser(data.user as User);
+          setProfile((data.profile as Profile) ?? null);
+          setIsLoading(false);
+          return;
+        }
       }
-    } catch {
+
+      // 2. Fallback to browser Supabase session if configured
+      if (isSupabaseConfigured()) {
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
+
+        if (session?.user) {
+          setUser(session.user);
+          const { data: prof } = await supabase
+            .from("profiles")
+            .select("*")
+            .eq("id", session.user.id)
+            .single();
+          setProfile((prof as unknown as Profile) ?? null);
+          setIsLoading(false);
+          return;
+        }
+      }
+
+      setUser(null);
       setProfile(null);
+    } catch {
+      setUser(null);
+      setProfile(null);
+    } finally {
+      setIsLoading(false);
     }
-  };
+  }, [supabase]);
 
   const refreshProfile = async () => {
-    if (user?.id) {
-      await fetchProfile(user.id);
-    }
+    await loadSession();
   };
 
   useEffect(() => {
     let isMounted = true;
 
-    // 1. Initial session check
-    const initAuth = async () => {
-      try {
-        const {
-          data: { session },
-        } = await supabase.auth.getSession();
+    loadSession();
 
-        if (!isMounted) return;
-
-        if (session?.user) {
-          setUser(session.user);
-          await fetchProfile(session.user.id);
-        } else {
-          setUser(null);
-          setProfile(null);
-        }
-      } catch {
-        if (isMounted) {
-          setUser(null);
-          setProfile(null);
-        }
-      } finally {
-        if (isMounted) {
-          setIsLoading(false);
-        }
+    const handleAuthChanged = () => {
+      if (isMounted) {
+        loadSession();
       }
     };
+    window.addEventListener("campus-auth-changed", handleAuthChanged);
 
-    initAuth();
-
-    // 2. Listen for auth state changes
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (event, session) => {
-      if (!isMounted) return;
-
-      if (session?.user) {
-        setUser(session.user);
-        await fetchProfile(session.user.id);
-      } else {
-        setUser(null);
-        setProfile(null);
-      }
-      setIsLoading(false);
-    });
+    let subscription: { unsubscribe: () => void } | null = null;
+    if (isSupabaseConfigured()) {
+      const { data } = supabase.auth.onAuthStateChange(async () => {
+        if (isMounted) {
+          await loadSession();
+        }
+      });
+      subscription = data.subscription;
+    }
 
     return () => {
       isMounted = false;
-      subscription.unsubscribe();
+      window.removeEventListener("campus-auth-changed", handleAuthChanged);
+      subscription?.unsubscribe();
     };
-  }, []);
+  }, [loadSession, supabase]);
 
   const signOut = async () => {
     try {
       setIsLoading(true);
-      await supabase.auth.signOut();
+      await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+      if (isSupabaseConfigured()) {
+        await supabase.auth.signOut().catch(() => {});
+      }
       setUser(null);
       setProfile(null);
+      window.dispatchEvent(new Event("campus-auth-changed"));
       router.push("/login");
       router.refresh();
     } catch (error) {
@@ -151,3 +153,5 @@ export function useAuth() {
   }
   return context;
 }
+
+export { getRoleDashboardPath };

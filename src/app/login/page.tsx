@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { createClient } from "@/lib/supabase/client";
+import { isSupabaseConfigured } from "@/lib/auth/session";
 import { getRoleDashboardPath } from "@/lib/auth/paths";
 import { APP_NAME } from "@/lib/constants";
 
@@ -46,6 +47,7 @@ function LoginForm() {
           const result = await res.json();
           if (result.success) {
             setSuccessMessage("Login successful! Redirecting to your campus portal...");
+            window.dispatchEvent(new Event("campus-auth-changed"));
             const destination = nextPath || result.destination || "/dashboard";
             router.push(destination);
             router.refresh();
@@ -55,17 +57,23 @@ function LoginForm() {
           setErrorMessage("Campus server is experiencing peak login traffic. Please retry in a few seconds.");
           setIsLoading(false);
           return;
-        } else if (res.status === 401) {
-          const result = await res.json();
+        } else if (res.status === 400 || res.status === 401 || res.status === 503 || res.status === 504) {
+          const result = await res.json().catch(() => ({}));
           setErrorMessage(result.error || "Invalid email or password.");
           setIsLoading(false);
           return;
         }
       } catch {
-        // Network or offline fallback to client Supabase SDK
+        // Network fallback below only if live Supabase is configured
       }
 
-      // 2. Direct client Supabase fallback
+      if (!isSupabaseConfigured()) {
+        setErrorMessage("Invalid email or password, or server unavailable.");
+        setIsLoading(false);
+        return;
+      }
+
+      // 2. Direct client Supabase fallback (only when real Supabase credentials exist)
       const { data, error } = await supabase.auth.signInWithPassword({
         email: email.trim(),
         password,
@@ -79,6 +87,7 @@ function LoginForm() {
 
       if (data.user) {
         setSuccessMessage("Login successful! Redirecting to your campus portal...");
+        window.dispatchEvent(new Event("campus-auth-changed"));
 
         // Determine destination based on role
         let userRole = data.user.user_metadata?.role as string | undefined;
