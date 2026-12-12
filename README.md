@@ -379,6 +379,13 @@ graph TD
 - **National Camps & Republic Day Contingent (RDC / TSC / CATC)**: Camp management covering Combined Annual Training Camps (CATC), All India Thal Sainik Camp (TSC), and Kartavya Path Republic Day Camp (RDC Delhi) nominations, messing grants, and medal tallies.
 - **Cryptographic 'B' & 'C' Certificate Examination Vault**: Verifiable Alpha/Bravo/Charlie graded credentials (`NCC-C-CERT-2026-XXXX`) with written + drill score breakdowns, SHA-256 verification digests, and QR payload seals for SSB Armed Forces exemptions.
 
+### 56. 🛠️ Smart Campus Skill India Digital Hub (SIDH), NCVET & NSQF Vocational Skill Credit Gateway (Phase 66)
+- **MSDE & NCVET Institutional Skill Hub**: Verified Grade A+ Skill Hub (`SIDH-MH-SH-2026-419`) linked with NSDC Partner Registry (`TP-NSDC-MH-88412`) and AISHE (`C-48291`), managing 320+ sanctioned learner intake under PMKVY 4.0 and NEP 2020 Skill Enhancement Courses.
+- **NSQF Qualification Packs (QP) & Sector Skill Councils**: Multi-sector curriculum catalog aligned to NASSCOM IT-ITeS, ESSCI Semiconductor/VLSI, ASDC EV Powertrain, and SCGJ Green Hydrogen with NSQF Levels 5.0–6.5 and 4–6 ABC credits.
+- **SIDH Learner Registry & Aadhaar e-KYC Sync**: Centralized learner tracking (`SIDH-LRN-2026-XXXXXX`) with Automated Permanent Academic Account Registry (APAAR ID), theory + OJT hour completion meters, and automatic ABC credit banking.
+- **Sector Skill Council (SSC) Proctored Assessments**: Batch assessment governance (`SIDH-ASM-2026-XXXX`) tracking certified SSC assessors, pass percentages, average scores, and live proctoring telemetry.
+- **Cryptographic NSQF Skill Passports & DigiLocker Vault**: Verifiable Distinction/First Class credentials (`SIDH-CERT-2026-XXXX`) with theory + practical viva score breakdowns, SHA-256 verification hashes, and QR payload seals for DigiLocker and ABC credit sync.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -607,6 +614,9 @@ node scripts/verify-phase64.mjs
 
 # Phase 65: Smart Campus National Cadet Corps (NCC), Defence Youth Wing & Battalion Gateway
 node scripts/verify-phase65.mjs
+
+# Phase 66: Smart Campus Skill India Digital Hub (SIDH), NCVET & NSQF Vocational Skill Credit Gateway
+node scripts/verify-phase66.mjs
 
 # Run Unit, Integration & Concurrency Test Suites (300-500 students load simulation)
 npm test

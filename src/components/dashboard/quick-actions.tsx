@@ -39,6 +39,7 @@ import {
   FileSpreadsheet,
   Server,
   Sprout,
+  Cpu,
 } from "lucide-react";
 import { cn } from "cn";
 
@@ -549,6 +550,16 @@ const actionItems: QuickActionItem[] = [
     iconColor: "text-emerald-600 dark:text-emerald-400",
     badge: "Phase 65",
     badgeBg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
+  },
+  {
+    title: "Skill India Digital (SIDH)",
+    description: "MSDE & NCVET NSQF micro-skill courses, Sector Skill Council assessments, APAAR credit banking & Skill Passports",
+    href: "/sidh",
+    icon: Cpu,
+    iconBg: "bg-indigo-500/10 dark:bg-indigo-500/20",
+    iconColor: "text-indigo-600 dark:text-indigo-400",
+    badge: "Phase 66",
+    badgeBg: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30",
   },
   {
     title: "Notices & Circulars",

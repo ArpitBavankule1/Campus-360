@@ -64,6 +64,28 @@ assert(
   "Login portal page integrates high-concurrency login API with fallback",
   fileContains("src/app/login/page.tsx", "/api/auth/login", "Campus server is experiencing peak login traffic")
 );
+assert("Dedicated /api/auth/register route file exists", fileExists("src/app/api/auth/register/route.ts"));
+assert(
+  "/api/auth/register enforces rate limiting, concurrency governor & anti-injection",
+  fileContains(
+    "src/app/api/auth/register/route.ts",
+    "authConcurrencyLimiter",
+    "globalRateLimiter",
+    "containsSQLInjection",
+    "containsXSS",
+    "registerLocalStudent"
+  )
+);
+assert("Session & logout API routes exist", fileExists("src/app/api/auth/session/route.ts") && fileExists("src/app/api/auth/logout/route.ts"));
+assert(
+  "Register page submits to /api/auth/register and avoids placeholder fetch errors",
+  fileContains("src/app/register/page.tsx", "/api/auth/register", "isSupabaseConfigured")
+);
+assert(
+  "Signed session helper and middleware honor campus_session cookie",
+  fileContains("src/lib/auth/session.ts", "createSignedSessionToken", "verifySignedSessionToken", "isSupabaseConfigured") &&
+    fileContains("src/lib/supabase/middleware.ts", "verifySignedSessionToken", "isSupabaseConfigured")
+);
 
 // 2. Role-Based Access Control & Routing Paths
 console.log("\n2. Role Destination Portals & Authorization Paths:");
@@ -99,6 +121,7 @@ console.log("\n4. Critical Campus Domain Integration Routes:");
 assert("NSS stats API endpoint exists", fileExists("src/app/api/nss/stats/route.ts"));
 assert("NSP stats API endpoint exists", fileExists("src/app/api/nsp/stats/route.ts"));
 assert("NCC stats API endpoint exists", fileExists("src/app/api/ncc/stats/route.ts"));
+assert("SIDH stats API endpoint exists", fileExists("src/app/api/sidh/stats/route.ts"));
 assert("SIH stats API endpoint exists", fileExists("src/app/api/sih/stats/route.ts"));
 assert("NDLI stats API endpoint exists", fileExists("src/app/api/ndli/stats/route.ts"));
 assert("NATS stats API endpoint exists", fileExists("src/app/api/nats/stats/route.ts"));
@@ -107,6 +130,14 @@ assert("Attendance check-in API endpoint exists", fileExists("src/app/api/attend
 
 // 5. Database Concurrency & RLS Hardening Check
 console.log("\n5. Database RLS & Schema Hardening Integration:");
+assert(
+  "SIDH Phase 66 migration enforces Row Level Security",
+  fileContains(
+    "supabase/migrations/20261101000001_sidh_gateway_schema.sql",
+    "ENABLE ROW LEVEL SECURITY",
+    "CREATE POLICY"
+  )
+);
 assert(
   "NCC Phase 65 migration enforces Row Level Security",
   fileContains(

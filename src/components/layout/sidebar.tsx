@@ -41,6 +41,7 @@ import {
   Vote,
   Printer,
   HeartHandshake,
+  Cpu,
   UserPlus,
   UserCheck,
   FileText,
@@ -362,6 +363,12 @@ const studentNavItems: NavItem[] = [
     href: "/ncc",
     icon: ShieldCheck,
     badge: "Phase 65",
+  },
+  {
+    title: "Skill India Digital (SIDH)",
+    href: "/sidh",
+    icon: Cpu,
+    badge: "Phase 66",
   },
   {
     title: "Campus Explorer",
