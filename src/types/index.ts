@@ -6469,3 +6469,182 @@ export interface SidhSummaryStats {
   assessments: SidhAssessmentBatch[];
   certificates: SidhSkillCertificate[];
 }
+
+// ============================================================================
+// Phase 67: Smart Campus Virtual Labs (VLABS - MoE & IIT Consortium)
+// & Remote Experimental Simulation Gateway
+// ============================================================================
+
+export type VlabsNodalTier =
+  | "Platinum Nodal Center"
+  | "Gold Participating Institute"
+  | "Silver Outreach Center"
+  | "Provisional Nodal Hub";
+
+export type VlabsCenterStatus =
+  | "Active NMEICT Nodal"
+  | "Audit Scheduled"
+  | "Renewal Pending";
+
+export type VlabsDiscipline =
+  | "Computer Science & Engineering"
+  | "Electronics & Communications"
+  | "Mechanical & Robotics"
+  | "Civil & Structural Engineering"
+  | "Biotechnology & Biomedical"
+  | "Physical & Chemical Sciences";
+
+export type VlabsSimulationEngine =
+  | "WebGL 3D Interactive Lab"
+  | "SPICE Circuit Simulator"
+  | "Python & Cloud Sandbox"
+  | "Remote Hardware Trigger (RT)"
+  | "Finite Element Solver";
+
+export type VlabsDifficultyTier =
+  | "Foundational"
+  | "Intermediate"
+  | "Advanced Research";
+
+export type VlabsLabStatus =
+  | "Online 24x7"
+  | "Maintenance Window"
+  | "Beta Sandbox";
+
+export type VlabsAcademicYear =
+  | "1st Year"
+  | "2nd Year"
+  | "3rd Year"
+  | "4th Year"
+  | "Postgraduate";
+
+export type VlabsSessionStatus =
+  | "In Simulation"
+  | "Report Submitted"
+  | "Faculty Verified"
+  | "Mastery Certified";
+
+export type VlabsWorkshopStatus =
+  | "Completed"
+  | "Live Bootcamp"
+  | "Scheduled";
+
+export type VlabsCertificateGrade =
+  | "Exemplary (O)"
+  | "Proficient (A+)"
+  | "Completed (A)";
+
+export type VlabsCertificateStatus = "Issued Active" | "Revoked";
+
+export interface VlabsNodalCenter {
+  id: string;
+  college_id?: string;
+  nodal_code: string;
+  college_name: string;
+  mentor_iit: string;
+  aishe_code: string;
+  nodal_tier: VlabsNodalTier;
+  coordinator_name: string;
+  coordinator_email: string;
+  coordinator_phone: string;
+  active_labs_count: number;
+  total_experiments_hosted: number;
+  total_simulation_runs: number;
+  naac_ict_score: number;
+  center_status: VlabsCenterStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface VlabsExperiment {
+  id: string;
+  college_id?: string;
+  experiment_code: string;
+  title: string;
+  discipline: VlabsDiscipline;
+  developing_institute: string;
+  simulation_engine: VlabsSimulationEngine;
+  difficulty_tier: VlabsDifficultyTier;
+  estimated_minutes: number;
+  total_runs: number;
+  avg_completion_pct: number;
+  lab_status: VlabsLabStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface VlabsStudentSession {
+  id: string;
+  college_id?: string;
+  session_token: string;
+  student_name: string;
+  apaar_id: string;
+  department: string;
+  academic_year: VlabsAcademicYear;
+  experiment_code: string;
+  experiment_title: string;
+  pre_lab_score: number;
+  simulation_progress_pct: number;
+  post_lab_viva_score: number;
+  duration_minutes: number;
+  status: VlabsSessionStatus;
+  report_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface VlabsWorkshop {
+  id: string;
+  college_id?: string;
+  workshop_code: string;
+  workshop_title: string;
+  discipline: string;
+  mentor_iit_team: string;
+  workshop_date: string;
+  venue_mode: string;
+  participants_count: number;
+  experiments_covered: number;
+  satisfaction_score: number;
+  status: VlabsWorkshopStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface VlabsLabCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  session_token: string;
+  student_name: string;
+  apaar_id: string;
+  experiment_code: string;
+  experiment_title: string;
+  developing_institute: string;
+  composite_score: number;
+  grade: VlabsCertificateGrade;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: VlabsCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface VlabsSummaryStats {
+  nodalCode: string;
+  mentorIit: string;
+  nodalTier: VlabsNodalTier;
+  activeLabsCount: number;
+  totalExperimentsHosted: number;
+  totalSimulationRuns: number;
+  avgLabCompletionRate: number;
+  avgVivaScore: number;
+  verifiedSessionsCount: number;
+  completedWorkshopsCount: number;
+  naacIctScore: number;
+  center: VlabsNodalCenter;
+  experiments: VlabsExperiment[];
+  sessions: VlabsStudentSession[];
+  workshops: VlabsWorkshop[];
+  certificates: VlabsLabCertificate[];
+}
