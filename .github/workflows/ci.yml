@@ -192,6 +192,9 @@ jobs:
       - name: Verify Phase 66 (Skill India Digital Hub SIDH & NSQF Gateway)
         run: node scripts/verify-phase66.mjs
 
+      - name: Verify Phase 67 (Virtual Labs VLABS & Remote Simulation Gateway)
+        run: node scripts/verify-phase67.mjs
+
       - name: Run Unit, Integration & Concurrency Test Suites
         run: npm test
 

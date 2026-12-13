@@ -42,6 +42,7 @@ import {
   Printer,
   HeartHandshake,
   Cpu,
+  FlaskConical,
   UserPlus,
   UserCheck,
   FileText,
@@ -369,6 +370,12 @@ const studentNavItems: NavItem[] = [
     href: "/sidh",
     icon: Cpu,
     badge: "Phase 66",
+  },
+  {
+    title: "Virtual Labs (VLABS)",
+    href: "/vlabs",
+    icon: FlaskConical,
+    badge: "Phase 67",
   },
   {
     title: "Campus Explorer",

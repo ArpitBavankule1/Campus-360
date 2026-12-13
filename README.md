@@ -386,6 +386,13 @@ graph TD
 - **Sector Skill Council (SSC) Proctored Assessments**: Batch assessment governance (`SIDH-ASM-2026-XXXX`) tracking certified SSC assessors, pass percentages, average scores, and live proctoring telemetry.
 - **Cryptographic NSQF Skill Passports & DigiLocker Vault**: Verifiable Distinction/First Class credentials (`SIDH-CERT-2026-XXXX`) with theory + practical viva score breakdowns, SHA-256 verification hashes, and QR payload seals for DigiLocker and ABC credit sync.
 
+### 57. 🧪 Smart Campus Virtual Labs (VLABS — MoE & IIT Consortium) & Remote Experimental Simulation Gateway (Phase 67)
+- **MoE NMEICT Platinum Nodal Center**: Formal Virtual Labs Nodal Hub (`VLABS-NC-MH-2026-419`) mentored by IIT Bombay (`NMEICT Consortium`), hosting 28 virtual laboratories and 184 remote experiments with 14,680+ simulation runs.
+- **IIT Consortium Remote Experiments Catalog**: Multi-discipline remote experiments developed by IIT Bombay, IIT Delhi, IIT Kanpur, IIT Roorkee, and IIIT Hyderabad across WebGL 3D Interactive Labs, SPICE Circuit Simulators, Python Cloud Sandboxes, Finite Element Solvers, and Remote Hardware Triggers (RT).
+- **Student Remote Simulation & Viva Dossiers**: Centralized session telemetry (`VLABS-SES-2026-XXXXXX`) tracking APAAR ID linkage, pre-lab quiz scores, simulation completion percentages, post-lab viva scores, and SHA-256 lab report hashes.
+- **IIT Nodal Outreach Bootcamps**: Live tracking of faculty and student hands-on simulation bootcamps (`VLABS-WRK-2026-XXXX`) mentored by IIT Virtual Labs outreach teams with satisfaction ratings.
+- **Cryptographic Virtual Labs Mastery Certificates**: Verifiable NMEICT QR credentials (`VLABS-CERT-2026-XXXX`) with composite score grading (`Exemplary (O)`, `Proficient (A+)`, `Completed (A)`) and SHA-256 verification digests.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -617,6 +624,9 @@ node scripts/verify-phase65.mjs
 
 # Phase 66: Smart Campus Skill India Digital Hub (SIDH), NCVET & NSQF Vocational Skill Credit Gateway
 node scripts/verify-phase66.mjs
+
+# Phase 67: Smart Campus Virtual Labs (VLABS) & Remote Experimental Simulation Gateway
+node scripts/verify-phase67.mjs
 
 # Run Unit, Integration & Concurrency Test Suites (300-500 students load simulation)
 npm test

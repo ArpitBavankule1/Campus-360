@@ -40,6 +40,7 @@ import {
   Server,
   Sprout,
   Cpu,
+  FlaskConical,
 } from "lucide-react";
 import { cn } from "cn";
 
@@ -560,6 +561,16 @@ const actionItems: QuickActionItem[] = [
     iconColor: "text-indigo-600 dark:text-indigo-400",
     badge: "Phase 66",
     badgeBg: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30",
+  },
+  {
+    title: "Virtual Labs (VLABS)",
+    description: "MoE NMEICT & IIT Consortium remote simulation labs, WebGL/SPICE sandboxes, outreach bootcamps & mastery certificates",
+    href: "/vlabs",
+    icon: FlaskConical,
+    iconBg: "bg-violet-500/10 dark:bg-violet-500/20",
+    iconColor: "text-violet-600 dark:text-violet-400",
+    badge: "Phase 67",
+    badgeBg: "bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/30",
   },
   {
     title: "Notices & Circulars",
