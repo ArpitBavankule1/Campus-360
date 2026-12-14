@@ -43,6 +43,7 @@ import {
   HeartHandshake,
   Cpu,
   FlaskConical,
+  Atom,
   UserPlus,
   UserCheck,
   FileText,
@@ -376,6 +377,12 @@ const studentNavItems: NavItem[] = [
     href: "/vlabs",
     icon: FlaskConical,
     badge: "Phase 67",
+  },
+  {
+    title: "ANRF & PMRF Research",
+    href: "/anrf",
+    icon: Atom,
+    badge: "Phase 68",
   },
   {
     title: "Campus Explorer",

@@ -195,6 +195,9 @@ jobs:
       - name: Verify Phase 67 (Virtual Labs VLABS & Remote Simulation Gateway)
         run: node scripts/verify-phase67.mjs
 
+      - name: Verify Phase 68 (ANRF Research & PMRF Doctoral Gateway)
+        run: node scripts/verify-phase68.mjs
+
       - name: Run Unit, Integration & Concurrency Test Suites
         run: npm test
 

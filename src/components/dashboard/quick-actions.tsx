@@ -41,6 +41,7 @@ import {
   Sprout,
   Cpu,
   FlaskConical,
+  Atom,
 } from "lucide-react";
 import { cn } from "cn";
 
@@ -571,6 +572,16 @@ const actionItems: QuickActionItem[] = [
     iconColor: "text-violet-600 dark:text-violet-400",
     badge: "Phase 67",
     badgeBg: "bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/30",
+  },
+  {
+    title: "ANRF & PMRF Research",
+    description: "DST Anusandhan National Research Foundation PAIR/MAHA grants, PMRF doctoral fellowships & SATHI mega-instrumentation",
+    href: "/anrf",
+    icon: Atom,
+    iconBg: "bg-amber-500/10 dark:bg-amber-500/20",
+    iconColor: "text-amber-600 dark:text-amber-400",
+    badge: "Phase 68",
+    badgeBg: "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30",
   },
   {
     title: "Notices & Circulars",

@@ -393,6 +393,13 @@ graph TD
 - **IIT Nodal Outreach Bootcamps**: Live tracking of faculty and student hands-on simulation bootcamps (`VLABS-WRK-2026-XXXX`) mentored by IIT Virtual Labs outreach teams with satisfaction ratings.
 - **Cryptographic Virtual Labs Mastery Certificates**: Verifiable NMEICT QR credentials (`VLABS-CERT-2026-XXXX`) with composite score grading (`Exemplary (O)`, `Proficient (A+)`, `Completed (A)`) and SHA-256 verification digests.
 
+### 58. ⚛️ Smart Campus Anusandhan National Research Foundation (ANRF), PMRF Doctoral Fellowships & Mega-Instrumentation Gateway (Phase 68)
+- **ANRF PAIR Hub-and-Spoke Research Cell**: Institutional DST & MoE research governance (`ANRF-CELL-MH-2026-419`) managing ₹14.85 Cr+ sanctioned outlay across 18 active national research grants and 12 Prime Minister's Research Fellows (PMRF).
+- **ANRF Sponsored Grants Ledger (PAIR / MAHA / CRG / ARG)**: Multi-track R&D portfolio tracking TRL targets, sanctioned vs. released grant tranches, and Principal Investigator milestones for neuromorphic edge AI, sodium-ion EV batteries, post-quantum cryptography, and green hydrogen.
+- **PMRF Doctoral & ANRF Postdoc Registry**: Centralized fellow tracking (`PMRF-FEL-2026-XXXXXX`) with APAAR ID linkage, ₹70k–₹80k/month fellowship tiers, ₹2.0L annual contingency, SCI/Q1 publication tallies, and annual symposium review scores.
+- **DST-SATHI Mega-Instrumentation Clusters**: Shared national research equipment booking ledger (`ANRF-EQP-2026-XXX`) covering 300kV Cryo-TEM, 8x NVIDIA H100 AI clusters, and Grazing Incidence XRD with spoke-institute slot quotas and uptime telemetry.
+- **Cryptographic Sanction Orders & PMRF Seals**: Verifiable DST-ANRF QR seals (`ANRF-CERT-2026-XXXX`) covering Grant Sanction Orders, PMRF Doctoral Award Seals, and GFR 12-A Utilization Certificates with SHA-256 hashes.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -627,6 +634,9 @@ node scripts/verify-phase66.mjs
 
 # Phase 67: Smart Campus Virtual Labs (VLABS) & Remote Experimental Simulation Gateway
 node scripts/verify-phase67.mjs
+
+# Phase 68: Smart Campus ANRF Research, PMRF Doctoral Fellowships & Mega-Instrumentation Gateway
+node scripts/verify-phase68.mjs
 
 # Run Unit, Integration & Concurrency Test Suites (300-500 students load simulation)
 npm test
