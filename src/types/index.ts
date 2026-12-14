@@ -6648,3 +6648,164 @@ export interface VlabsSummaryStats {
   workshops: VlabsWorkshop[];
   certificates: VlabsLabCertificate[];
 }
+
+// ============================================================================
+// Phase 68: Smart Campus Anusandhan National Research Foundation (ANRF),
+// PMRF Doctoral Fellowships & National Mega-Instrumentation Gateway
+// ============================================================================
+
+export type AnrfPairTier =
+  | "ANRF PAIR Hub-and-Spoke Lead"
+  | "ANRF Spoke Partner Institute"
+  | "PMRF Granting Nodal Center"
+  | "DST-SATHI National Cluster";
+
+export type AnrfCellStatus =
+  | "Active ANRF Accredited"
+  | "PAB Audit Scheduled"
+  | "Renewal Pending";
+
+export type AnrfProgramTrack =
+  | "PAIR (Hub-and-Spoke Consortium)"
+  | "MAHA (EV & Clean Energy Mission)"
+  | "CRG (Core Research Grant)"
+  | "ARG (Advanced Research Grant)"
+  | "PMECRG (Early Career Research)";
+
+export type AnrfGrantStatus =
+  | "Sanctioned Active"
+  | "Tranche Released"
+  | "Under Peer Review"
+  | "Completed Audited";
+
+export type AnrfFellowshipTier =
+  | "PMRF Year-1/2 (₹70,000/mo)"
+  | "PMRF Year-3 (₹75,000/mo)"
+  | "PMRF Year-4/5 (₹80,000/mo)"
+  | "ANRF National Postdoc (NPDF)";
+
+export type AnrfFellowStatus =
+  | "Active Fellow"
+  | "Annual Review Passed"
+  | "Thesis Submitted"
+  | "Awarded PhD";
+
+export type AnrfFacilityStatus =
+  | "Operational"
+  | "Calibration Window"
+  | "High Demand";
+
+export type AnrfOrderType =
+  | "ANRF Grant Sanction Order"
+  | "PMRF Doctoral Award Seal"
+  | "GFR 12-A Utilization Certificate"
+  | "SATHI Facility Accreditation";
+
+export type AnrfCertificateStatus = "Issued Active" | "Revoked";
+
+export interface AnrfInstitutionalCell {
+  id: string;
+  college_id?: string;
+  cell_code: string;
+  college_name: string;
+  pair_consortium_tier: AnrfPairTier;
+  aishe_code: string;
+  nodal_pi_name: string;
+  nodal_pi_email: string;
+  nodal_pi_phone: string;
+  active_grants_count: number;
+  sanctioned_outlay_cr: number;
+  active_pmrf_fellows: number;
+  naac_research_score: number;
+  cell_status: AnrfCellStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface AnrfResearchGrant {
+  id: string;
+  college_id?: string;
+  grant_code: string;
+  project_title: string;
+  program_track: AnrfProgramTrack;
+  principal_investigator: string;
+  department: string;
+  sanctioned_lakhs: number;
+  released_lakhs: number;
+  trl_target: string;
+  duration_months: number;
+  grant_status: AnrfGrantStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface AnrfPmrfFellow {
+  id: string;
+  college_id?: string;
+  pmrf_id: string;
+  fellow_name: string;
+  apaar_id: string;
+  department: string;
+  research_topic: string;
+  supervisor_name: string;
+  fellowship_tier: AnrfFellowshipTier;
+  annual_contingency_lakhs: number;
+  publications_count: number;
+  annual_review_score: number;
+  status: AnrfFellowStatus;
+  dossier_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface AnrfMegaFacility {
+  id: string;
+  college_id?: string;
+  equipment_code: string;
+  instrument_name: string;
+  facility_cluster: string;
+  custodian_faculty: string;
+  next_calibration_date: string;
+  hourly_internal_fee: number;
+  external_spoke_slots: number;
+  uptime_pct: number;
+  status: AnrfFacilityStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface AnrfSanctionCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  reference_id: string;
+  recipient_name: string;
+  apaar_id: string;
+  order_type: AnrfOrderType;
+  sanctioned_amount_lakhs: number;
+  audit_score: number;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: AnrfCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface AnrfSummaryStats {
+  cellCode: string;
+  pairTier: AnrfPairTier;
+  activeGrantsCount: number;
+  sanctionedOutlayCr: number;
+  totalReleasedLakhs: number;
+  activePmrfFellows: number;
+  totalFellowPublications: number;
+  avgFacilityUptimePct: number;
+  fundAbsorptionRatePct: number;
+  naacResearchScore: number;
+  cell: AnrfInstitutionalCell;
+  grants: AnrfResearchGrant[];
+  fellows: AnrfPmrfFellow[];
+  facilities: AnrfMegaFacility[];
+  certificates: AnrfSanctionCertificate[];
+}
