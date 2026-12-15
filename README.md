@@ -400,6 +400,13 @@ graph TD
 - **DST-SATHI Mega-Instrumentation Clusters**: Shared national research equipment booking ledger (`ANRF-EQP-2026-XXX`) covering 300kV Cryo-TEM, 8x NVIDIA H100 AI clusters, and Grazing Incidence XRD with spoke-institute slot quotas and uptime telemetry.
 - **Cryptographic Sanction Orders & PMRF Seals**: Verifiable DST-ANRF QR seals (`ANRF-CERT-2026-XXXX`) covering Grant Sanction Orders, PMRF Doctoral Award Seals, and GFR 12-A Utilization Certificates with SHA-256 hashes.
 
+### 59. 📜 Smart Campus Indian Knowledge Systems (IKS — MoE & AICTE Cell), NEP Heritage Courses & Rare Manuscript Gateway (Phase 69)
+- **MoE-AICTE IKS Nodal Center**: Institutional heritage cell (`IKS-CELL-MH-2026-419`) offering 14 NEP 2020 IKS courses across 640+ enrolled scholars and 128 digitized rare manuscripts.
+- **NEP 2020 Mandatory IKS Credit Courses**: Multidisciplinary minor and AEC/VAC electives covering Panini Ashtadhyayi Computational Grammar, Surya Siddhanta Astronomy, Wootz Steel Metallurgy, and Bharatiya Temple Acoustic Architecture.
+- **MoE-AICTE IKS Research Internships**: Scholar fellowship registry (`IKS-INT-2026-XXXXXX`) tracking APAAR IDs, ₹10k–₹12k/month stipends, 180-hour research logs, and SHA-256 monograph dossiers.
+- **Digitized Rare Manuscripts & Palm-Leaf Archives**: High-DPI (600–800 DPI) Sanskrit/Modi/Grantha codex repository (`IKS-MS-2026-XXX`) with folio counts and automated OCR transcription telemetry.
+- **Cryptographic IKS Heritage Certificates**: Verifiable MoE-IKS QR credentials (`IKS-CERT-2026-XXXX`) with NEP credit transfers, grading (`Outstanding (O)`, `Distinction (A+)`, `Proficient (A)`), and SHA-256 hashes.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -637,6 +644,9 @@ node scripts/verify-phase67.mjs
 
 # Phase 68: Smart Campus ANRF Research, PMRF Doctoral Fellowships & Mega-Instrumentation Gateway
 node scripts/verify-phase68.mjs
+
+# Phase 69: Smart Campus Indian Knowledge Systems (IKS) & Rare Manuscript Gateway
+node scripts/verify-phase69.mjs
 
 # Run Unit, Integration & Concurrency Test Suites (300-500 students load simulation)
 npm test

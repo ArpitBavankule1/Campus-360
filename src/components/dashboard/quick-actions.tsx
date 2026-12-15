@@ -42,6 +42,7 @@ import {
   Cpu,
   FlaskConical,
   Atom,
+  ScrollText,
 } from "lucide-react";
 import { cn } from "cn";
 
@@ -582,6 +583,16 @@ const actionItems: QuickActionItem[] = [
     iconColor: "text-amber-600 dark:text-amber-400",
     badge: "Phase 68",
     badgeBg: "bg-amber-500/15 text-amber-600 dark:text-amber-400 border-amber-500/30",
+  },
+  {
+    title: "Indian Knowledge (IKS)",
+    description: "MoE & AICTE IKS Division NEP heritage credit courses, research internships, digitized manuscripts & certificates",
+    href: "/iks",
+    icon: ScrollText,
+    iconBg: "bg-orange-500/10 dark:bg-orange-500/20",
+    iconColor: "text-orange-600 dark:text-orange-400",
+    badge: "Phase 69",
+    badgeBg: "bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/30",
   },
   {
     title: "Notices & Circulars",

@@ -44,6 +44,7 @@ import {
   Cpu,
   FlaskConical,
   Atom,
+  ScrollText,
   UserPlus,
   UserCheck,
   FileText,
@@ -383,6 +384,12 @@ const studentNavItems: NavItem[] = [
     href: "/anrf",
     icon: Atom,
     badge: "Phase 68",
+  },
+  {
+    title: "Indian Knowledge (IKS)",
+    href: "/iks",
+    icon: ScrollText,
+    badge: "Phase 69",
   },
   {
     title: "Campus Explorer",

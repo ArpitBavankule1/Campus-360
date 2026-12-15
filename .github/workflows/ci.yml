@@ -198,6 +198,9 @@ jobs:
       - name: Verify Phase 68 (ANRF Research & PMRF Doctoral Gateway)
         run: node scripts/verify-phase68.mjs
 
+      - name: Verify Phase 69 (Indian Knowledge Systems IKS Gateway)
+        run: node scripts/verify-phase69.mjs
+
       - name: Run Unit, Integration & Concurrency Test Suites
         run: npm test
 
