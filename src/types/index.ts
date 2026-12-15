@@ -6809,3 +6809,162 @@ export interface AnrfSummaryStats {
   facilities: AnrfMegaFacility[];
   certificates: AnrfSanctionCertificate[];
 }
+
+// ============================================================================
+// Phase 69: Smart Campus Indian Knowledge Systems (IKS - MoE & AICTE Cell),
+// NEP Heritage Courses & Rare Manuscript Gateway
+// ============================================================================
+
+export type IksTier =
+  | "MoE-AICTE IKS Nodal Center"
+  | "IKS Research & Bhasha Hub"
+  | "NEP Heritage Teaching Cell"
+  | "Provisional IKS Chapter";
+
+export type IksCellStatus =
+  | "Active MoE-IKS Accredited"
+  | "Inspection Scheduled"
+  | "Renewal Pending";
+
+export type IksDomain =
+  | "Computational Linguistics & Panini Grammar"
+  | "Vedic Mathematics & Astronomy"
+  | "Ayurveda, Rasashastra & Bio-Computing"
+  | "Bharatiya Architecture & Vastu Shilpa"
+  | "Ancient Metallurgy & Material Science"
+  | "Kautilya Arthashastra & Governance Ethics";
+
+export type IksCreditCategory =
+  | "IKS Mandatory (AEC/VAC)"
+  | "Multidisciplinary Minor (MDM)"
+  | "IKS Research Honors Track";
+
+export type IksCourseStatus =
+  | "Active Cohort"
+  | "Syllabus Approved (BoS)"
+  | "Upcoming";
+
+export type IksInternStatus =
+  | "Active Intern"
+  | "Field Research"
+  | "Monograph Submitted"
+  | "Certified Fellow";
+
+export type IksArchiveAccessStatus =
+  | "Open Scholar Access"
+  | "Conservation Lab"
+  | "Digitization In Progress";
+
+export type IksCertificateGrade =
+  | "Outstanding (O)"
+  | "Distinction (A+)"
+  | "Proficient (A)";
+
+export type IksCertificateStatus = "Issued Active" | "Revoked";
+
+export interface IksInstitutionalCell {
+  id: string;
+  college_id?: string;
+  cell_code: string;
+  college_name: string;
+  iks_tier: IksTier;
+  aishe_code: string;
+  coordinator_name: string;
+  coordinator_email: string;
+  coordinator_phone: string;
+  iks_courses_offered: number;
+  enrolled_scholars_count: number;
+  manuscripts_digitized_count: number;
+  naac_iks_score: number;
+  cell_status: IksCellStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IksNepCourse {
+  id: string;
+  college_id?: string;
+  course_code: string;
+  course_title: string;
+  iks_domain: IksDomain;
+  nep_credit_category: IksCreditCategory;
+  credits: 2 | 3 | 4;
+  semester_offered: string;
+  enrolled_students: number;
+  faculty_lead: string;
+  course_status: IksCourseStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IksResearchInternship {
+  id: string;
+  college_id?: string;
+  fellow_code: string;
+  scholar_name: string;
+  apaar_id: string;
+  department: string;
+  research_theme: string;
+  mentor_name: string;
+  stipend_monthly: number;
+  hours_logged: number;
+  hours_required: number;
+  completion_pct: number;
+  status: IksInternStatus;
+  dossier_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IksManuscriptArchive {
+  id: string;
+  college_id?: string;
+  archive_code: string;
+  manuscript_title: string;
+  script_language: string;
+  era_century: string;
+  subject_discipline: string;
+  folio_count: number;
+  digitization_dpi: number;
+  ocr_transcribed_pct: number;
+  access_status: IksArchiveAccessStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IksHeritageCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  scholar_code: string;
+  recipient_name: string;
+  apaar_id: string;
+  course_or_project: string;
+  iks_domain: string;
+  credits_awarded: number;
+  score_pct: number;
+  grade: IksCertificateGrade;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: IksCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IksSummaryStats {
+  cellCode: string;
+  iksTier: IksTier;
+  coursesOffered: number;
+  enrolledScholarsCount: number;
+  manuscriptsDigitizedCount: number;
+  totalNepCreditsOffered: number;
+  avgOcrTranscribedPct: number;
+  certifiedFellowsCount: number;
+  naacIksScore: number;
+  cell: IksInstitutionalCell;
+  courses: IksNepCourse[];
+  internships: IksResearchInternship[];
+  archives: IksManuscriptArchive[];
+  certificates: IksHeritageCertificate[];
+}
