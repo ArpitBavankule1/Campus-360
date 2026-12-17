@@ -6968,3 +6968,162 @@ export interface IksSummaryStats {
   archives: IksManuscriptArchive[];
   certificates: IksHeritageCertificate[];
 }
+
+// ============================================================================
+// Phase 70: Smart Campus One Nation One Subscription (ONOS — INFLIBNET) Gateway
+// ============================================================================
+
+export type OnosNodeTier =
+  | "ONOS Phase-1 Central & Autonomous Tier"
+  | "State University INFLIBNET Member"
+  | "AICTE Technical Institution Node"
+  | "Medical & Life Sciences Consortia Node";
+
+export type OnosNodeStatus =
+  | "Active INFLIBNET Verified"
+  | "IP Audit Pending"
+  | "Renewal Scheduled";
+
+export type OnosDisciplineDomain =
+  | "Engineering, Computing & IEEE Standards"
+  | "Multidisciplinary STEM & Nature Portfolio"
+  | "ScienceDirect Physical & Life Sciences"
+  | "Chemical, Materials & Medical Sciences"
+  | "Computing Machinery & AI Proceedings"
+  | "Humanities, Economics & Social Sciences";
+
+export type OnosPortalStatus =
+  | "Live Consortia Access"
+  | "Scheduled Maintenance"
+  | "Beta Indexing";
+
+export type OnosDesignationRole =
+  | "Ph.D. Research Scholar"
+  | "Faculty Principal Investigator"
+  | "Post-Doctoral Fellow"
+  | "M.Tech / PG Researcher"
+  | "B.Tech Honours Scholar";
+
+export type OnosAccessStatus =
+  | "Active INFED Remote"
+  | "Campus IP Only"
+  | "Verification Pending";
+
+export type OnosApcDisbursementStatus =
+  | "Approved & Paid via ONOS Central Pool"
+  | "Under INFLIBNET Audit"
+  | "Submitted by Author";
+
+export type OnosCertificateType =
+  | "ONOS INFED Remote Research Passport"
+  | "Q1 Open-Access APC Grant Citation"
+  | "INFLIBNET Top Institutional Contributor Seal"
+  | "NAAC Criterion 4.2 E-Consortia Compliance";
+
+export type OnosCertificateStatus = "Issued Active" | "Revoked";
+
+export interface OnosInstitutionalNode {
+  id: string;
+  college_id?: string;
+  node_code: string;
+  college_name: string;
+  aishe_code: string;
+  node_tier: OnosNodeTier;
+  inflibnet_ip_ranges: string;
+  shibboleth_idp_entity: string;
+  nodal_librarian_name: string;
+  nodal_librarian_email: string;
+  nodal_librarian_phone: string;
+  subscribed_publishers_count: number;
+  total_journals_indexed: number;
+  annual_downloads_count: number;
+  apc_grant_sanctioned: number;
+  naac_criterion_4_score: number;
+  node_status: OnosNodeStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface OnosPublisherConsortia {
+  id: string;
+  college_id?: string;
+  publisher_code: string;
+  publisher_name: string;
+  discipline_domain: OnosDisciplineDomain;
+  journals_included_count: number;
+  impact_factor_median: number;
+  sso_access_method: string;
+  full_text_downloads_ytd: number;
+  portal_status: OnosPortalStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface OnosResearcherEntitlement {
+  id: string;
+  college_id?: string;
+  entitlement_id: string;
+  scholar_name: string;
+  designation_role: OnosDesignationRole;
+  department: string;
+  apaar_or_orcid_id: string;
+  email: string;
+  publishers_activated: number;
+  articles_downloaded: number;
+  off_campus_remote_enabled: boolean;
+  access_status: OnosAccessStatus;
+  dossier_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface OnosApcReimbursement {
+  id: string;
+  college_id?: string;
+  apc_claim_code: string;
+  paper_title: string;
+  author_name: string;
+  doi: string;
+  journal_name: string;
+  publisher_name: string;
+  q1_quartile_verified: boolean;
+  apc_amount_inr: number;
+  disbursement_status: OnosApcDisbursementStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface OnosAccessCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  entitlement_id: string;
+  holder_name: string;
+  apaar_or_orcid_id: string;
+  certificate_type: OnosCertificateType;
+  downloads_certified: number;
+  apc_supported_inr: number;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: OnosCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface OnosSummaryStats {
+  nodeCode: string;
+  nodeTier: OnosNodeTier;
+  subscribedPublishersCount: number;
+  totalJournalsIndexed: number;
+  annualDownloadsCount: number;
+  apcGrantSanctioned: number;
+  apcReimbursedTotal: number;
+  activeRemoteResearchersCount: number;
+  naacCriterion4Score: number;
+  node: OnosInstitutionalNode;
+  publishers: OnosPublisherConsortia[];
+  researchers: OnosResearcherEntitlement[];
+  reimbursements: OnosApcReimbursement[];
+  certificates: OnosAccessCertificate[];
+}
