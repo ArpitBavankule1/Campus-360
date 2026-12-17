@@ -125,6 +125,7 @@ assert("SIDH stats API endpoint exists", fileExists("src/app/api/sidh/stats/rout
 assert("VLABS stats API endpoint exists", fileExists("src/app/api/vlabs/stats/route.ts"));
 assert("ANRF stats API endpoint exists", fileExists("src/app/api/anrf/stats/route.ts"));
 assert("IKS stats API endpoint exists", fileExists("src/app/api/iks/stats/route.ts"));
+assert("ONOS stats API endpoint exists", fileExists("src/app/api/onos/stats/route.ts"));
 assert("SIH stats API endpoint exists", fileExists("src/app/api/sih/stats/route.ts"));
 assert("NDLI stats API endpoint exists", fileExists("src/app/api/ndli/stats/route.ts"));
 assert("NATS stats API endpoint exists", fileExists("src/app/api/nats/stats/route.ts"));
@@ -133,6 +134,14 @@ assert("Attendance check-in API endpoint exists", fileExists("src/app/api/attend
 
 // 5. Database Concurrency & RLS Hardening Check
 console.log("\n5. Database RLS & Schema Hardening Integration:");
+assert(
+  "ONOS Phase 70 migration enforces Row Level Security",
+  fileContains(
+    "supabase/migrations/20261105000001_onos_gateway_schema.sql",
+    "ENABLE ROW LEVEL SECURITY",
+    "CREATE POLICY"
+  )
+);
 assert(
   "IKS Phase 69 migration enforces Row Level Security",
   fileContains(

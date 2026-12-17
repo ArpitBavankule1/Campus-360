@@ -392,6 +392,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 69",
   },
   {
+    title: "One Nation Subscription (ONOS)",
+    href: "/onos",
+    icon: Globe,
+    badge: "Phase 70",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,

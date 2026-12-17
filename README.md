@@ -407,6 +407,13 @@ graph TD
 - **Digitized Rare Manuscripts & Palm-Leaf Archives**: High-DPI (600–800 DPI) Sanskrit/Modi/Grantha codex repository (`IKS-MS-2026-XXX`) with folio counts and automated OCR transcription telemetry.
 - **Cryptographic IKS Heritage Certificates**: Verifiable MoE-IKS QR credentials (`IKS-CERT-2026-XXXX`) with NEP credit transfers, grading (`Outstanding (O)`, `Distinction (A+)`, `Proficient (A)`), and SHA-256 hashes.
 
+### 60. 🌐 Smart Campus One Nation One Subscription (ONOS — INFLIBNET), Global Publisher Consortia & APC Open-Access Gateway (Phase 70)
+- **MoE & INFLIBNET Phase-1 Institutional Node**: Verified institutional ONOS node (`ONOS-INFLIB-MH-2026-419`) integrated with Shibboleth IdP (`https://idp.campuslens.edu/idp/shibboleth`), 30 global publisher consortia, 13,400+ indexed journals, and 48,920+ annual full-text downloads.
+- **Global Publisher Consortia Directory**: Unified federated discovery across IEEE Xplore, Elsevier ScienceDirect, Springer Nature Portfolio, ACM Digital Library, and Wiley Online Library with median JIF analytics and INFED SSO telemetry.
+- **INFED Remote & Off-Campus Scholar Entitlements**: ORCID / APAAR verified researcher registry (`ONOS-INFED-2026-XXXXXX`) with instant toggle controls between Campus IP Only and Active INFED Remote off-campus authentication.
+- **Central Government Open-Access APC Reimbursement Pool**: Complete tracking for Q1 Scopus / Nature / IEEE Gold Open-Access Article Processing Charges (`ONOS-APC-2026-XXXX`) with DOI verification and central INFLIBNET audit approvals.
+- **Cryptographic ONOS Research Passports & NAAC 4.2 Seals**: Automated verifiable QR credentials (`ONOS-CERT-2026-XXXX`) attesting e-consortia downloads, APC support, and NAAC Criterion 4.2 compliance (99.2%).
+
 ---
 
 ## 🛠️ Technology Stack
@@ -647,6 +654,9 @@ node scripts/verify-phase68.mjs
 
 # Phase 69: Smart Campus Indian Knowledge Systems (IKS) & Rare Manuscript Gateway
 node scripts/verify-phase69.mjs
+
+# Phase 70: Smart Campus One Nation One Subscription (ONOS — INFLIBNET) & APC Gateway
+node scripts/verify-phase70.mjs
 
 # Run Unit, Integration & Concurrency Test Suites (300-500 students load simulation)
 npm test

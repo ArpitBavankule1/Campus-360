@@ -595,6 +595,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/30",
   },
   {
+    title: "One Nation Subscription (ONOS)",
+    description: "MoE & INFLIBNET IEEE/Elsevier/Springer/ACM global journals consortia, INFED remote SSO & Q1 APC reimbursements",
+    href: "/onos",
+    icon: Globe,
+    iconBg: "bg-cyan-500/10 dark:bg-cyan-500/20",
+    iconColor: "text-cyan-600 dark:text-cyan-400",
+    badge: "Phase 70",
+    badgeBg: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",
