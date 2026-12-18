@@ -398,6 +398,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 70",
   },
   {
+    title: "Ek Bharat Shreshtha (EBSB)",
+    href: "/ebsb",
+    icon: Theater,
+    badge: "Phase 71",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,

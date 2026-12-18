@@ -605,6 +605,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30",
   },
   {
+    title: "Ek Bharat Shreshtha (EBSB)",
+    description: "MoE & AICTE Yuva Sangam pair-state exchange (Maharashtra ↔ Odisha), 5-P cultural immersion & Bhasha Sangam",
+    href: "/ebsb",
+    icon: Theater,
+    iconBg: "bg-rose-500/10 dark:bg-rose-500/20",
+    iconColor: "text-rose-600 dark:text-rose-400",
+    badge: "Phase 71",
+    badgeBg: "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",

@@ -204,6 +204,9 @@ jobs:
       - name: Verify Phase 70 (One Nation One Subscription ONOS Gateway)
         run: node scripts/verify-phase70.mjs
 
+      - name: Verify Phase 71 (Ek Bharat Shreshtha Bharat EBSB Gateway)
+        run: node scripts/verify-phase71.mjs
+
       - name: Run Unit, Integration & Concurrency Test Suites
         run: npm test
 
