@@ -7127,3 +7127,159 @@ export interface OnosSummaryStats {
   reimbursements: OnosApcReimbursement[];
   certificates: OnosAccessCertificate[];
 }
+
+// ============================================================================
+// Phase 71: Smart Campus Ek Bharat Shreshtha Bharat (EBSB) & Yuva Sangam Gateway
+// ============================================================================
+
+export type EbsbClubTier =
+  | "MoE Yuva Sangam Nodal Partner"
+  | "AICTE EBSB Model Club"
+  | "State Heritage Exchange Hub";
+
+export type EbsbClubStatus =
+  | "Active MoE-EBSB Accredited"
+  | "Cohort Selection Open"
+  | "Renewal Scheduled";
+
+export type EbsbPillarCategory =
+  | "Parampara (Cultural Heritage & Arts)"
+  | "Paryatan (Tourism & Historical Immersion)"
+  | "Pragati (Development & Tech Showcase)"
+  | "Paraspar Sampark (People-to-People Connect)"
+  | "Prodyogiki (Bhasha Sangam & Innovation)";
+
+export type EbsbEventStatus = "Completed" | "Ongoing" | "Scheduled";
+
+export type EbsbDelegateRole =
+  | "Student Youth Delegate"
+  | "Faculty Escort Officer"
+  | "EBSB Cultural Ambassador"
+  | "Student Nodal Coordinator";
+
+export type EbsbAcademicYear =
+  | "1st Year"
+  | "2nd Year"
+  | "3rd Year"
+  | "4th Year"
+  | "Faculty / Staff";
+
+export type EbsbSelectionStatus =
+  | "Immersion Completed"
+  | "Selected Final Cohort"
+  | "Shortlisted Interview";
+
+export type EbsbCertificateType =
+  | "Yuva Sangam National Immersion Citation"
+  | "Bhasha Sangam Multilingual Ambassador"
+  | "EBSB Best Cultural Contingent Award"
+  | "NAAC 3.6 National Integration Seal";
+
+export type EbsbCertificateStatus = "Issued Active" | "Revoked";
+
+export interface EbsbInstitutionalClub {
+  id: string;
+  college_id?: string;
+  club_code: string;
+  college_name: string;
+  home_state: string;
+  paired_state: string;
+  paired_nodal_institute: string;
+  nodal_coordinator_name: string;
+  nodal_coordinator_email: string;
+  nodal_coordinator_phone: string;
+  club_tier: EbsbClubTier;
+  enrolled_delegates_count: number;
+  yuva_sangam_delegations_count: number;
+  total_cultural_events: number;
+  naac_extension_score: number;
+  club_status: EbsbClubStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface EbsbPairStateEvent {
+  id: string;
+  college_id?: string;
+  event_code: string;
+  title: string;
+  pillar_category: EbsbPillarCategory;
+  paired_state_focus: string;
+  event_date: string;
+  venue: string;
+  participants_count: number;
+  language_phrases_taught: number;
+  event_status: EbsbEventStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface EbsbYuvaSangamDelegate {
+  id: string;
+  college_id?: string;
+  delegate_code: string;
+  full_name: string;
+  delegate_role: EbsbDelegateRole;
+  department: string;
+  academic_year: EbsbAcademicYear;
+  apaar_id: string;
+  host_institution: string;
+  immersion_cohort: string;
+  days_completed: number;
+  paryatan_sites_visited: number;
+  selection_status: EbsbSelectionStatus;
+  dossier_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface EbsbBhashaTranslation {
+  id: string;
+  college_id?: string;
+  entry_code: string;
+  paired_language: string;
+  english_phrase: string;
+  home_state_script: string;
+  paired_state_script: string;
+  phonetic_pronunciation: string;
+  category_tag: string;
+  verified_learners_count: number;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface EbsbUnityCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  delegate_code: string;
+  recipient_name: string;
+  apaar_id: string;
+  certificate_type: EbsbCertificateType;
+  paired_state: string;
+  immersion_hours: number;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: EbsbCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface EbsbSummaryStats {
+  clubCode: string;
+  homeState: string;
+  pairedState: string;
+  enrolledDelegatesCount: number;
+  yuvaSangamDelegationsCount: number;
+  totalCulturalEvents: number;
+  totalParticipantsReached: number;
+  bhashaEntriesCount: number;
+  immersionCompletedCount: number;
+  naacExtensionScore: number;
+  club: EbsbInstitutionalClub;
+  events: EbsbPairStateEvent[];
+  delegates: EbsbYuvaSangamDelegate[];
+  bhashaBank: EbsbBhashaTranslation[];
+  certificates: EbsbUnityCertificate[];
+}
