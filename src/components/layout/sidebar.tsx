@@ -404,6 +404,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 71",
   },
   {
+    title: "Malaviya Mission (MMTTP)",
+    href: "/mmttp",
+    icon: UserCheck,
+    badge: "Phase 72",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,

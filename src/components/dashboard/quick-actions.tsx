@@ -615,6 +615,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-rose-500/15 text-rose-600 dark:text-rose-400 border-rose-500/30",
   },
   {
+    title: "Malaviya Mission (MMTTP)",
+    description: "UGC & MoE NEP 2020 faculty orientation, Guru-Dakshta induction, Refresher Courses, pedagogy capstones & CAS credits",
+    href: "/mmttp",
+    icon: UserCheck,
+    iconBg: "bg-indigo-500/10 dark:bg-indigo-500/20",
+    iconColor: "text-indigo-600 dark:text-indigo-400",
+    badge: "Phase 72",
+    badgeBg: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",

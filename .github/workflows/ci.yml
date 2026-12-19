@@ -207,6 +207,9 @@ jobs:
       - name: Verify Phase 71 (Ek Bharat Shreshtha Bharat EBSB Gateway)
         run: node scripts/verify-phase71.mjs
 
+      - name: Verify Phase 72 (Malaviya Mission Teacher Training MMTTP Gateway)
+        run: node scripts/verify-phase72.mjs
+
       - name: Run Unit, Integration & Concurrency Test Suites
         run: npm test
 

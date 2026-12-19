@@ -177,6 +177,7 @@ export function CommandPalette() {
     { id: "p-iks", title: "Indian Knowledge Systems (IKS) Heritage Gateway", subtitle: "MoE & AICTE IKS Division NEP credit courses, research internships, rare manuscript archives & certificates", category: "Navigation", href: "/iks", icon: ScrollText },
     { id: "p-onos", title: "One Nation One Subscription (ONOS) & APC Gateway", subtitle: "MoE INFLIBNET IEEE/Elsevier/Springer/ACM consortia, INFED remote SSO & central Open-Access APC grants", category: "Navigation", href: "/onos", icon: Globe },
     { id: "p-ebsb", title: "Ek Bharat Shreshtha Bharat (EBSB) & Yuva Sangam", subtitle: "MoE pair-state student cultural immersion, 5-P workshops, Bhasha Sangam glossary & national integration", category: "Navigation", href: "/ebsb", icon: Theater },
+    { id: "p-mmttp", title: "Malaviya Mission Teacher Training (MMTTP) & CAS", subtitle: "UGC NEP 2020 faculty orientation, Guru-Dakshta FIP, Refresher Courses, pedagogy capstones & CAS seals", category: "Navigation", href: "/mmttp", icon: UserCheck },
     { id: "p-explore", title: "Campus Explorer", subtitle: "Directory of buildings & facilities", category: "Navigation", href: "/explore", icon: Compass },
     { id: "p-map", title: "Interactive 3D Campus Map", subtitle: "Real-time geographical pinpoints", category: "Navigation", href: "/map", icon: MapPin },
     { id: "p-time", title: "Class Timetable", subtitle: "Day-wise lecture routines", category: "Navigation", href: "/timetable", icon: CalendarDays },

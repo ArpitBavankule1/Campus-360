@@ -127,6 +127,7 @@ assert("ANRF stats API endpoint exists", fileExists("src/app/api/anrf/stats/rout
 assert("IKS stats API endpoint exists", fileExists("src/app/api/iks/stats/route.ts"));
 assert("ONOS stats API endpoint exists", fileExists("src/app/api/onos/stats/route.ts"));
 assert("EBSB stats API endpoint exists", fileExists("src/app/api/ebsb/stats/route.ts"));
+assert("MMTTP stats API endpoint exists", fileExists("src/app/api/mmttp/stats/route.ts"));
 assert("SIH stats API endpoint exists", fileExists("src/app/api/sih/stats/route.ts"));
 assert("NDLI stats API endpoint exists", fileExists("src/app/api/ndli/stats/route.ts"));
 assert("NATS stats API endpoint exists", fileExists("src/app/api/nats/stats/route.ts"));
@@ -135,6 +136,14 @@ assert("Attendance check-in API endpoint exists", fileExists("src/app/api/attend
 
 // 5. Database Concurrency & RLS Hardening Check
 console.log("\n5. Database RLS & Schema Hardening Integration:");
+assert(
+  "MMTTP Phase 72 migration enforces Row Level Security",
+  fileContains(
+    "supabase/migrations/20261107000001_mmttp_gateway_schema.sql",
+    "ENABLE ROW LEVEL SECURITY",
+    "CREATE POLICY"
+  )
+);
 assert(
   "EBSB Phase 71 migration enforces Row Level Security",
   fileContains(
