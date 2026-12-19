@@ -7283,3 +7283,151 @@ export interface EbsbSummaryStats {
   bhashaBank: EbsbBhashaTranslation[];
   certificates: EbsbUnityCertificate[];
 }
+
+// ============================================================================
+// Phase 72: Smart Campus Malaviya Mission Teacher Training (MMTTP) Gateway
+// ============================================================================
+
+export type MmttpCenterTier =
+  | "UGC-Approved Malaviya Mission TTC"
+  | "NEP Orientation & Training Spoke"
+  | "AICTE-UGC Faculty Academy Hub";
+
+export type MmttpCenterStatus =
+  | "Active UGC-MMTTP Accredited"
+  | "Cohort Nominations Open"
+  | "Annual UGC Audit Pending";
+
+export type MmttpTrackCategory =
+  | "NEP 2020 Orientation & Sensitization"
+  | "Guru-Dakshta Faculty Induction (FIP)"
+  | "Subject Refresher Course (2-Week)"
+  | "Short Term Programme (STP / CALEM)"
+  | "Nurturing Future Leadership Program";
+
+export type MmttpProgramStatus = "Admissions Open" | "Ongoing Batch" | "Completed";
+
+export type MmttpCompletionStatus =
+  | "CAS Certified"
+  | "Assessment Completed"
+  | "In Training";
+
+export type MmttpAdoptionStatus =
+  | "Deployed in Curriculum"
+  | "BoS Approved Pilot"
+  | "Peer Review Pending";
+
+export type MmttpCertificateType =
+  | "UGC-MMTTP NEP Orientation Certificate"
+  | "Guru-Dakshta FIP CAS Promotion Seal"
+  | "2-Week Refresher Course Grade-A Citation"
+  | "NAAC 6.3 Faculty Empowerment Audit";
+
+export type MmttpCertificateGrade = "Grade A+" | "Grade A" | "Grade B+";
+
+export type MmttpCertificateStatus = "Issued Active" | "Revoked";
+
+export interface MmttpInstitutionalCenter {
+  id: string;
+  college_id?: string;
+  center_code: string;
+  college_name: string;
+  aishe_code: string;
+  center_tier: MmttpCenterTier;
+  director_name: string;
+  director_email: string;
+  director_phone: string;
+  total_programs_conducted: number;
+  total_faculty_trained: number;
+  cas_credit_compliance_rate: number;
+  naac_criterion_6_score: number;
+  center_status: MmttpCenterStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface MmttpNepProgram {
+  id: string;
+  college_id?: string;
+  program_code: string;
+  title: string;
+  track_category: MmttpTrackCategory;
+  theme_pillar: string;
+  duration_days: number;
+  cas_credits: number;
+  start_date: string;
+  max_seats: number;
+  enrolled_count: number;
+  program_status: MmttpProgramStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface MmttpFacultyTrainee {
+  id: string;
+  college_id?: string;
+  trainee_code: string;
+  faculty_name: string;
+  designation: string;
+  department: string;
+  orcid_or_vidwan_id: string;
+  program_code: string;
+  program_title: string;
+  attendance_pct: number;
+  mcq_assessment_score: number;
+  capstone_pedagogy_submitted: boolean;
+  completion_status: MmttpCompletionStatus;
+  dossier_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface MmttpPedagogyProject {
+  id: string;
+  college_id?: string;
+  project_code: string;
+  project_title: string;
+  faculty_name: string;
+  department: string;
+  pedagogy_tool: string;
+  peer_review_score: number;
+  adoption_status: MmttpAdoptionStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface MmttpCasCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  trainee_code: string;
+  faculty_name: string;
+  vidwan_id: string;
+  program_title: string;
+  certificate_type: MmttpCertificateType;
+  grade: MmttpCertificateGrade;
+  cas_hours_certified: number;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: MmttpCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface MmttpSummaryStats {
+  centerCode: string;
+  centerTier: MmttpCenterTier;
+  totalProgramsConducted: number;
+  totalFacultyTrained: number;
+  casCreditComplianceRate: number;
+  avgAssessmentScore: number;
+  certifiedFacultyCount: number;
+  totalCasHoursCertified: number;
+  naacCriterion6Score: number;
+  center: MmttpInstitutionalCenter;
+  programs: MmttpNepProgram[];
+  trainees: MmttpFacultyTrainee[];
+  projects: MmttpPedagogyProject[];
+  certificates: MmttpCasCertificate[];
+}
