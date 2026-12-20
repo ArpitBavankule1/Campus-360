@@ -7431,3 +7431,145 @@ export interface MmttpSummaryStats {
   projects: MmttpPedagogyProject[];
   certificates: MmttpCasCertificate[];
 }
+
+// ============================================================================
+// Phase 73: Smart Campus DigiLocker NAD & Cryptographic Credential Gateway
+// ============================================================================
+
+export type NadIssuerTier =
+  | "MeitY NeGD Verified NAD Academic Issuer"
+  | "Autonomous University DigiLocker Node"
+  | "AICTE Technical Credential Authority";
+
+export type NadIssuerStatus =
+  | "Active DigiLocker Production Sync"
+  | "Merkle Audit Scheduled"
+  | "API Key Rotation Required";
+
+export type NadDocTypeCategory =
+  | "Degree Certificate (DEGREE)"
+  | "Consolidated Marksheet (MARKSHEET)"
+  | "Provisional Passing Certificate (PROVISIONAL)"
+  | "Diploma / Exit Credential (DIPLOMA)"
+  | "Migration & Transfer Certificate (MIGRATION)";
+
+export type NadTemplateStatus =
+  | "Production Approved"
+  | "Draft Under UAT"
+  | "Deprecated";
+
+export type NadCredentialSyncStatus =
+  | "Synced to DigiLocker Vault"
+  | "Queued for Batch Push"
+  | "Revoked / Superseded";
+
+export type NadVerificationChannel =
+  | "API Setu / DigiLocker Pull API"
+  | "QR Cryptographic Offline Scan"
+  | "Foreign University WES / ECE Portal"
+  | "UPSC / SSC Statutory Verification";
+
+export type NadVerificationResult =
+  | "Authentic Signature Match"
+  | "Superseded Version Warning"
+  | "Hash Mismatch Blocked";
+
+export type NadAnchorStatus = "Anchored Immutable" | "Auditing";
+
+export interface NadInstitutionalIssuer {
+  id: string;
+  college_id?: string;
+  issuer_id: string;
+  college_name: string;
+  aishe_code: string;
+  issuer_tier: NadIssuerTier;
+  nad_nodal_officer_name: string;
+  nad_nodal_officer_email: string;
+  nad_nodal_officer_phone: string;
+  total_awards_pushed: number;
+  apaar_linked_students_count: number;
+  merkle_batches_anchored: number;
+  verifier_api_uptime_pct: number;
+  issuer_status: NadIssuerStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NadAwardTemplate {
+  id: string;
+  college_id?: string;
+  schema_code: string;
+  award_title: string;
+  doc_type_category: NadDocTypeCategory;
+  xml_schema_version: string;
+  total_issued_count: number;
+  digilocker_fetch_enabled: boolean;
+  template_status: NadTemplateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NadPushedCredential {
+  id: string;
+  college_id?: string;
+  nad_uri: string;
+  student_name: string;
+  roll_number: string;
+  apaar_id: string;
+  program_name: string;
+  graduation_year: string;
+  cgpa_or_grade: string;
+  doc_type: string;
+  merkle_batch_id: string;
+  sha256_digest: string;
+  sync_status: NadCredentialSyncStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NadEmployerVerification {
+  id: string;
+  college_id?: string;
+  audit_code: string;
+  verifier_organization: string;
+  nad_uri: string;
+  student_name: string;
+  verification_channel: NadVerificationChannel;
+  verified_at: string;
+  verification_result: NadVerificationResult;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NadMerkleAnchor {
+  id: string;
+  college_id?: string;
+  anchor_code: string;
+  merkle_batch_id: string;
+  records_count: number;
+  merkle_root_hash: string;
+  anchor_network: string;
+  sealed_by_officer: string;
+  sealed_at: string;
+  qr_payload: string;
+  status: NadAnchorStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NadSummaryStats {
+  issuerId: string;
+  issuerTier: NadIssuerTier;
+  totalAwardsPushed: number;
+  apaarLinkedStudentsCount: number;
+  merkleBatchesAnchored: number;
+  verifierApiUptimePct: number;
+  syncedCredentialsCount: number;
+  authenticVerificationsCount: number;
+  templatesCount: number;
+  issuer: NadInstitutionalIssuer;
+  templates: NadAwardTemplate[];
+  credentials: NadPushedCredential[];
+  verifications: NadEmployerVerification[];
+  anchors: NadMerkleAnchor[];
+}
