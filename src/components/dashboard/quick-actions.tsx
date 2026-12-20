@@ -625,6 +625,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border-indigo-500/30",
   },
   {
+    title: "DigiLocker NAD Vault",
+    description: "MoE & MeitY National Academic Depository degree pushes, APAAR URI syncing, NIC Vishwasya Merkle anchors & audits",
+    href: "/nad",
+    icon: FileText,
+    iconBg: "bg-sky-500/10 dark:bg-sky-500/20",
+    iconColor: "text-sky-600 dark:text-sky-400",
+    badge: "Phase 73",
+    badgeBg: "bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",

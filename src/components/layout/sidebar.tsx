@@ -410,6 +410,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 72",
   },
   {
+    title: "DigiLocker NAD Vault",
+    href: "/nad",
+    icon: FileText,
+    badge: "Phase 73",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,

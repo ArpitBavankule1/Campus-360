@@ -210,6 +210,9 @@ jobs:
       - name: Verify Phase 72 (Malaviya Mission Teacher Training MMTTP Gateway)
         run: node scripts/verify-phase72.mjs
 
+      - name: Verify Phase 73 (DigiLocker NAD Credential Vault Gateway)
+        run: node scripts/verify-phase73.mjs
+
       - name: Run Unit, Integration & Concurrency Test Suites
         run: npm test
 
