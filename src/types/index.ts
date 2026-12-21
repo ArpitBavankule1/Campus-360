@@ -7573,3 +7573,164 @@ export interface NadSummaryStats {
   verifications: NadEmployerVerification[];
   anchors: NadMerkleAnchor[];
 }
+
+// ============================================================================
+// Phase 74: Smart Campus INDIAai & PARAM Supercomputing Mission (NSM) Gateway
+// ============================================================================
+
+export type IndiaAiNodeTier =
+  | "MeitY INDIAai DataLab & NSM PARAM Spoke"
+  | "AIRAWAT National AI Compute Node"
+  | "YUVAi Institutional Training Hub";
+
+export type IndiaAiNodeStatus =
+  | "Active NSM Slurm Connected"
+  | "GPU Quota Renewal Due"
+  | "Cluster Maintenance";
+
+export type IndiaAiAcceleratorModel =
+  | "NVIDIA H100 80GB SXM5"
+  | "NVIDIA A100 80GB NVLink"
+  | "NVIDIA L40S Inference Node"
+  | "C-DAC VEGA / Rudra AI Accelerator";
+
+export type IndiaAiQueueStatus =
+  | "Running Training Job"
+  | "Quota Active Ready"
+  | "Completed Epoch Run";
+
+export type IndiaAiFellowshipTrack =
+  | "INDIAai B.Tech Undergraduate Fellow"
+  | "INDIAai M.Tech Postgraduate Fellow"
+  | "INDIAai Doctoral Ph.D. Fellow"
+  | "YUVAi National Youth AI Innovator";
+
+export type IndiaAiFellowStatus =
+  | "Active Fellowship"
+  | "Model Evaluated"
+  | "Graduated Fellow";
+
+export type IndiaAiDatasetSector =
+  | "Bhashini Indic NLP & Speech"
+  | "Precision Agriculture & Crop Vision"
+  | "Public Healthcare & Rural Radiology"
+  | "Smart Governance & Legal AI"
+  | "Climate Modelling & Monsoon Forecasting";
+
+export type IndiaAiRegistryStatus =
+  | "Published on AIKosh"
+  | "C-DAC Quality Review"
+  | "Draft Dataset";
+
+export type IndiaAiCertificateType =
+  | "INDIAai National AI Fellowship Award"
+  | "NSM PARAM Supercomputing Compute Seal"
+  | "AIKosh Sovereign Dataset Contributor"
+  | "MeitY YUVAi Innovation Citation";
+
+export type IndiaAiCertificateStatus = "Issued Active" | "Revoked";
+
+export interface IndiaAiComputeNode {
+  id: string;
+  college_id?: string;
+  node_code: string;
+  college_name: string;
+  aishe_code: string;
+  node_tier: IndiaAiNodeTier;
+  linked_supercomputer: string;
+  nodal_pi_name: string;
+  nodal_pi_email: string;
+  nodal_pi_phone: string;
+  total_gpu_hours_sanctioned: number;
+  gpu_hours_utilized: number;
+  aikosh_datasets_published: number;
+  fellows_funded_count: number;
+  naac_innovation_score: number;
+  node_status: IndiaAiNodeStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IndiaAiGpuAllocation {
+  id: string;
+  college_id?: string;
+  allocation_code: string;
+  cluster_partition_name: string;
+  accelerator_model: IndiaAiAcceleratorModel;
+  gpu_count: number;
+  vram_gb: number;
+  assigned_project: string;
+  principal_investigator: string;
+  hours_allocated: number;
+  hours_used: number;
+  queue_status: IndiaAiQueueStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IndiaAiFellowScholar {
+  id: string;
+  college_id?: string;
+  fellow_code: string;
+  scholar_name: string;
+  fellowship_track: IndiaAiFellowshipTrack;
+  department: string;
+  apaar_id: string;
+  research_problem_statement: string;
+  monthly_fellowship_inr: number;
+  benchmark_score: number;
+  status: IndiaAiFellowStatus;
+  dossier_hash: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IndiaAiAikoshDataset {
+  id: string;
+  college_id?: string;
+  dataset_code: string;
+  title: string;
+  domain_sector: IndiaAiDatasetSector;
+  indic_languages_supported: string;
+  records_count: number;
+  license_type: string;
+  downloads_count: number;
+  registry_status: IndiaAiRegistryStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IndiaAiComputeCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  fellow_code: string;
+  recipient_name: string;
+  apaar_id: string;
+  certificate_type: IndiaAiCertificateType;
+  gpu_hours_certified: number;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: IndiaAiCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IndiaAiSummaryStats {
+  nodeCode: string;
+  nodeTier: IndiaAiNodeTier;
+  totalGpuHoursSanctioned: number;
+  gpuHoursUtilized: number;
+  gpuUtilizationPct: number;
+  totalVramTb: number;
+  totalFellowshipOutlayMonthly: number;
+  aikoshDatasetsPublished: number;
+  fellowsFundedCount: number;
+  naacInnovationScore: number;
+  node: IndiaAiComputeNode;
+  allocations: IndiaAiGpuAllocation[];
+  fellows: IndiaAiFellowScholar[];
+  datasets: IndiaAiAikoshDataset[];
+  certificates: IndiaAiComputeCertificate[];
+}
