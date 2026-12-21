@@ -213,6 +213,9 @@ jobs:
       - name: Verify Phase 73 (DigiLocker NAD Credential Vault Gateway)
         run: node scripts/verify-phase73.mjs
 
+      - name: Verify Phase 74 (INDIAai & PARAM NSM Supercomputing Gateway)
+        run: node scripts/verify-phase74.mjs
+
       - name: Run Unit, Integration & Concurrency Test Suites
         run: npm test
 

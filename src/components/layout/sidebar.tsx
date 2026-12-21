@@ -416,6 +416,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 73",
   },
   {
+    title: "INDIAai & NSM Hub",
+    href: "/indiaai",
+    icon: Cpu,
+    badge: "Phase 74",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,

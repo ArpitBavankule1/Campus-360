@@ -635,6 +635,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-sky-500/15 text-sky-600 dark:text-sky-400 border-sky-500/30",
   },
   {
+    title: "INDIAai & NSM Hub",
+    description: "MeitY INDIAai DataLab, AIRAWAT & PARAM GPU quotas, AIKosh sovereign datasets & YUVAi fellows",
+    href: "/indiaai",
+    icon: Cpu,
+    iconBg: "bg-cyan-500/10 dark:bg-cyan-500/20",
+    iconColor: "text-cyan-600 dark:text-cyan-400",
+    badge: "Phase 74",
+    badgeBg: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",

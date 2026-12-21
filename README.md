@@ -435,6 +435,13 @@ graph TD
 - **Employer, UPSC & WES Verification Audits**: Real-time audit tracking (`NAD-VERIF-2026-XXXX`) logging pulls from corporate recruiters (TCS Digital), international credential evaluators (WES New York), and UPSC scrutiny panels.
 - **NIC National Blockchain (Vishwasya) Merkle Anchors**: Immutable batch notarizations (`NAD-ANCHOR-2026-XXXX`) sealing pushed credential cohorts with verifiable Merkle roots and QR inspection proofs.
 
+### 64. 🧠 Smart Campus INDIAai & PARAM Supercomputing Mission (NSM / YUVAi) Gateway (Phase 74)
+- **Dedicated Portal (`/indiaai`)**: MeitY INDIAai DataLab & NSM PARAM Supercomputing Spoke institutional node console, Slurm GPU partition allocator, fellowship tracker, AIKosh dataset registry, and compute seal vault backed by 5 RLS-secured PostgreSQL tables (`indiaai_compute_node`, `indiaai_gpu_allocations`, `indiaai_fellow_scholars`, `indiaai_aikosh_datasets`, `indiaai_compute_certificates`) and 6 hardened REST APIs (`/api/indiaai/node`, `/api/indiaai/allocations`, `/api/indiaai/fellows`, `/api/indiaai/datasets`, `/api/indiaai/certificates`, `/api/indiaai/stats`).
+- **AIRAWAT & NSM PARAM GPU Partition Queue**: Allocates NVIDIA H100 80GB SXM5, A100 80GB NVLink, L40S, and C-DAC VEGA/Rudra GPU slices (`INDIAAI-GPU-2026-XXXX`) with VRAM telemetry and real-time Slurm job status transitions.
+- **INDIAai & YUVAi National Fellows (`INDIAAI-FEL-2026-XXXX`)**: APAAR-verified B.Tech, M.Tech, Ph.D., and YUVAi innovation fellows with monthly stipend outlay tracking, evaluation benchmarks, and tamper-evident dossier hashes.
+- **AIKosh Sovereign Dataset Registry (`AIKOSH-DS-2026-XXXX`)**: Publishes Indic NLP/Bhashini, precision agriculture, rural healthcare, and climate corpora under the India Open Government License (IODL).
+- **NSM Compute Seals & Fellowship Awards (`INDIAAI-CERT-2026-XXXX`)**: Issues SHA-256 verifiable compute citations and QR payloads certifying GPU-hours and national fellowship milestones.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -687,6 +694,9 @@ node scripts/verify-phase72.mjs
 
 # Phase 73: Smart Campus DigiLocker NAD & Blockchain Credential Gateway
 node scripts/verify-phase73.mjs
+
+# Phase 74: Smart Campus INDIAai & PARAM Supercomputing Mission (NSM) Gateway
+node scripts/verify-phase74.mjs
 
 # Run Unit, Integration & Concurrency Test Suites (300-500 students load simulation)
 npm test
