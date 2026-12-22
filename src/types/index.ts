@@ -7734,3 +7734,162 @@ export interface IndiaAiSummaryStats {
   datasets: IndiaAiAikoshDataset[];
   certificates: IndiaAiComputeCertificate[];
 }
+
+// ============================================================================
+// Phase 75: Smart Campus India Semiconductor Mission (ISM) & C2S VLSI Gateway
+// ============================================================================
+
+export type IsmLabCategory =
+  | "MeitY C2S Category-I Lead Resource Center"
+  | "MeitY C2S Category-II Institutional VLSI Lab"
+  | "ISM Semiconductor Packaging & ATMP Spoke";
+
+export type IsmLabStatus =
+  | "Active ChipIN EDA Connected"
+  | "MPW Shuttle Window Open"
+  | "PDK License Audit";
+
+export type IsmEdaVendor =
+  | "Synopsys Design & Verification Suite"
+  | "Cadence Virtuoso & Innovus PDK"
+  | "Siemens EDA Calibre & Tessent"
+  | "OpenLane / SkyWater Open-Source Flow";
+
+export type IsmLicensePoolStatus =
+  | "License Server Online"
+  | "Peak Utilization Throttled"
+  | "Scheduled Maintenance";
+
+export type IsmFoundryNode =
+  | "SCL Mohali 180nm CMOS MPW"
+  | "TSMC 65nm / 28nm via Europractice-ISM"
+  | "IITB-SCL Mixed-Signal 180nm"
+  | "FPGA Prototyping & RISC-V Softcore";
+
+export type IsmTapeoutStage =
+  | "RTL Verification & Synthesis"
+  | "Place-and-Route & DRC/LVS Clean"
+  | "GDSII Submitted to SCL Foundry"
+  | "Fabricated Silicon Validated";
+
+export type IsmScholarTrack =
+  | "C2S B.Tech VLSI Specialization Track"
+  | "C2S M.Tech Microelectronics Fellow"
+  | "C2S Ph.D. Semiconductor Research Scholar"
+  | "ISM ATMP Packaging & Testing Trainee";
+
+export type IsmScholarStatus =
+  | "Active Tape-Out Track"
+  | "GDSII Sign-Off Verified"
+  | "Graduated C2S Engineer";
+
+export type IsmCertificateType =
+  | "MeitY C2S Silicon Tape-Out Citation"
+  | "ChipIN EDA Full-Custom IC Design Seal"
+  | "RISC-V VEGA / SHAKTI SoC Integrator"
+  | "ISM Semiconductor ATMP Proficiency";
+
+export type IsmCertificateStatus = "Issued Active" | "Revoked";
+
+export interface IsmC2sLabProfile {
+  id: string;
+  college_id?: string;
+  lab_code: string;
+  college_name: string;
+  aishe_code: string;
+  lab_category: IsmLabCategory;
+  sanctioned_grant_lakh: number;
+  mentor_hub_institution: string;
+  chief_investigator_name: string;
+  chief_investigator_email: string;
+  chief_investigator_phone: string;
+  eda_seats_total: number;
+  eda_seats_active: number;
+  asic_tapeouts_submitted: number;
+  c2s_scholars_trained: number;
+  naac_research_score: number;
+  lab_status: IsmLabStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IsmEdaLicensePool {
+  id: string;
+  college_id?: string;
+  pool_code: string;
+  tool_suite_name: string;
+  eda_vendor: IsmEdaVendor;
+  seats_licensed: number;
+  seats_in_use: number;
+  license_server_uri: string;
+  target_process_node: string;
+  pool_status: IsmLicensePoolStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IsmTapeoutProject {
+  id: string;
+  college_id?: string;
+  tapeout_code: string;
+  chip_project_title: string;
+  architecture_family: string;
+  foundry_node: IsmFoundryNode;
+  die_area_mm2: number;
+  lead_architect: string;
+  gdsii_checksum: string;
+  tapeout_stage: IsmTapeoutStage;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IsmVlsiScholar {
+  id: string;
+  college_id?: string;
+  scholar_code: string;
+  scholar_name: string;
+  scholar_track: IsmScholarTrack;
+  department: string;
+  apaar_id: string;
+  specialization_domain: string;
+  monthly_stipend_inr: number;
+  drc_lvs_clean_score: number;
+  status: IsmScholarStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IsmSiliconCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  scholar_code: string;
+  recipient_name: string;
+  apaar_id: string;
+  certificate_type: IsmCertificateType;
+  foundry_node_certified: string;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: IsmCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IsmSummaryStats {
+  labCode: string;
+  labCategory: IsmLabCategory;
+  edaSeatsTotal: number;
+  edaSeatsActive: number;
+  edaUtilizationPct: number;
+  totalSiliconDieAreaMm2: number;
+  totalFellowshipMonthlyInr: number;
+  tapeoutsReadyCount: number;
+  scholarsTrainedCount: number;
+  naacResearchScore: number;
+  lab: IsmC2sLabProfile;
+  edaPools: IsmEdaLicensePool[];
+  tapeouts: IsmTapeoutProject[];
+  scholars: IsmVlsiScholar[];
+  certificates: IsmSiliconCertificate[];
+}
