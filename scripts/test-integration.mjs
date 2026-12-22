@@ -130,6 +130,7 @@ assert("EBSB stats API endpoint exists", fileExists("src/app/api/ebsb/stats/rout
 assert("MMTTP stats API endpoint exists", fileExists("src/app/api/mmttp/stats/route.ts"));
 assert("NAD stats API endpoint exists", fileExists("src/app/api/nad/stats/route.ts"));
 assert("INDIAai stats API endpoint exists", fileExists("src/app/api/indiaai/stats/route.ts"));
+assert("ISM C2S stats API endpoint exists", fileExists("src/app/api/ism/stats/route.ts"));
 assert("SIH stats API endpoint exists", fileExists("src/app/api/sih/stats/route.ts"));
 assert("NDLI stats API endpoint exists", fileExists("src/app/api/ndli/stats/route.ts"));
 assert("NATS stats API endpoint exists", fileExists("src/app/api/nats/stats/route.ts"));
@@ -150,6 +151,14 @@ assert(
   "INDIAai Phase 74 migration enforces Row Level Security",
   fileContains(
     "supabase/migrations/20261109000001_indiaai_gateway_schema.sql",
+    "ENABLE ROW LEVEL SECURITY",
+    "CREATE POLICY"
+  )
+);
+assert(
+  "ISM C2S Phase 75 migration enforces Row Level Security",
+  fileContains(
+    "supabase/migrations/20261110000001_ism_c2s_gateway_schema.sql",
     "ENABLE ROW LEVEL SECURITY",
     "CREATE POLICY"
   )

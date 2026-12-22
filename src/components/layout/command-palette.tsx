@@ -180,6 +180,7 @@ export function CommandPalette() {
     { id: "p-mmttp", title: "Malaviya Mission Teacher Training (MMTTP) & CAS", subtitle: "UGC NEP 2020 faculty orientation, Guru-Dakshta FIP, Refresher Courses, pedagogy capstones & CAS seals", category: "Navigation", href: "/mmttp", icon: UserCheck },
     { id: "p-nad", title: "DigiLocker NAD & APAAR Credential Vault", subtitle: "MeitY NeGD degree pushes, XML schemas, NIC Vishwasya Merkle anchors & employer verification audits", category: "Navigation", href: "/nad", icon: FileText },
     { id: "p-indiaai", title: "INDIAai & PARAM Supercomputing Hub", subtitle: "MeitY AIRAWAT GPU quotas, INDIAai fellows, AIKosh sovereign datasets & NSM compute seals", category: "Navigation", href: "/indiaai", icon: Cpu },
+    { id: "p-ism", title: "ISM & Chips-to-Startup (C2S) VLSI Hub", subtitle: "MeitY ChipIN EDA license pools, SCL Mohali 180nm MPW tape-outs, C2S scholars & silicon citations", category: "Navigation", href: "/ism", icon: Server },
     { id: "p-explore", title: "Campus Explorer", subtitle: "Directory of buildings & facilities", category: "Navigation", href: "/explore", icon: Compass },
     { id: "p-map", title: "Interactive 3D Campus Map", subtitle: "Real-time geographical pinpoints", category: "Navigation", href: "/map", icon: MapPin },
     { id: "p-time", title: "Class Timetable", subtitle: "Day-wise lecture routines", category: "Navigation", href: "/timetable", icon: CalendarDays },

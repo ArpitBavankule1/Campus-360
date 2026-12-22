@@ -645,6 +645,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 border-cyan-500/30",
   },
   {
+    title: "ISM & C2S VLSI Hub",
+    description: "MeitY India Semiconductor Mission, ChipIN EDA license pools, SCL 180nm MPW tape-outs & C2S fellows",
+    href: "/ism",
+    icon: Server,
+    iconBg: "bg-emerald-500/10 dark:bg-emerald-500/20",
+    iconColor: "text-emerald-600 dark:text-emerald-400",
+    badge: "Phase 75",
+    badgeBg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",

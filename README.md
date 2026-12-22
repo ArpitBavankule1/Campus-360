@@ -442,6 +442,13 @@ graph TD
 - **AIKosh Sovereign Dataset Registry (`AIKOSH-DS-2026-XXXX`)**: Publishes Indic NLP/Bhashini, precision agriculture, rural healthcare, and climate corpora under the India Open Government License (IODL).
 - **NSM Compute Seals & Fellowship Awards (`INDIAAI-CERT-2026-XXXX`)**: Issues SHA-256 verifiable compute citations and QR payloads certifying GPU-hours and national fellowship milestones.
 
+### 65. 🔬 Smart Campus India Semiconductor Mission (ISM) & Chips-to-Startup (C2S) VLSI Gateway (Phase 75)
+- **Dedicated Portal (`/ism`)**: MeitY ISM & C2S Institutional VLSI Design Lab console, ChipIN EDA software license manager, MPW shuttle tape-out pipeline, C2S scholar roster, and silicon citation vault backed by 5 RLS-secured PostgreSQL tables (`ism_c2s_lab_profile`, `ism_eda_license_pools`, `ism_tapeout_projects`, `ism_vlsi_scholars`, `ism_silicon_certificates`) and 6 hardened REST APIs (`/api/ism/lab`, `/api/ism/eda-pools`, `/api/ism/tapeouts`, `/api/ism/scholars`, `/api/ism/certificates`, `/api/ism/stats`).
+- **ChipIN Center EDA Floating Pools (`ISM-EDA-2026-XXXX`)**: Tracks Synopsys, Cadence Virtuoso/Innovus, Siemens Calibre/Tessent, and OpenLane Sky130 seat telemetry with real-time license server health.
+- **ASIC & RISC-V MPW Tape-Out Pipeline (`C2S-MPW-2026-XXXX`)**: Manages SCL Mohali 180nm CMOS, Europractice 65nm/28nm, and IITB-SCL mixed-signal GDSII submissions with die-area metrics, checksums, and stage progression.
+- **C2S VLSI Manpower Fellows (`ISM-C2S-2026-XXX`)**: APAAR-verified B.Tech, M.Tech, Ph.D., and ATMP engineers with monthly stipend tracking and DRC/LVS sign-off evaluation scores.
+- **Silicon Tape-Out Citations (`ISM-SILICON-2026-XXXX`)**: Issues SHA-256 verifiable silicon fabrication seals and QR payloads certifying foundry tape-outs.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -697,6 +704,9 @@ node scripts/verify-phase73.mjs
 
 # Phase 74: Smart Campus INDIAai & PARAM Supercomputing Mission (NSM) Gateway
 node scripts/verify-phase74.mjs
+
+# Phase 75: Smart Campus India Semiconductor Mission (ISM) & C2S VLSI Gateway
+node scripts/verify-phase75.mjs
 
 # Run Unit, Integration & Concurrency Test Suites (300-500 students load simulation)
 npm test

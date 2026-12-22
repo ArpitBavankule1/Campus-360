@@ -422,6 +422,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 74",
   },
   {
+    title: "ISM & C2S VLSI Hub",
+    href: "/ism",
+    icon: Server,
+    badge: "Phase 75",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,
