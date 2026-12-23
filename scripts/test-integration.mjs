@@ -131,6 +131,7 @@ assert("MMTTP stats API endpoint exists", fileExists("src/app/api/mmttp/stats/ro
 assert("NAD stats API endpoint exists", fileExists("src/app/api/nad/stats/route.ts"));
 assert("INDIAai stats API endpoint exists", fileExists("src/app/api/indiaai/stats/route.ts"));
 assert("ISM C2S stats API endpoint exists", fileExists("src/app/api/ism/stats/route.ts"));
+assert("NQM Quantum stats API endpoint exists", fileExists("src/app/api/nqm/stats/route.ts"));
 assert("SIH stats API endpoint exists", fileExists("src/app/api/sih/stats/route.ts"));
 assert("NDLI stats API endpoint exists", fileExists("src/app/api/ndli/stats/route.ts"));
 assert("NATS stats API endpoint exists", fileExists("src/app/api/nats/stats/route.ts"));
@@ -159,6 +160,14 @@ assert(
   "ISM C2S Phase 75 migration enforces Row Level Security",
   fileContains(
     "supabase/migrations/20261110000001_ism_c2s_gateway_schema.sql",
+    "ENABLE ROW LEVEL SECURITY",
+    "CREATE POLICY"
+  )
+);
+assert(
+  "NQM Quantum Phase 76 migration enforces Row Level Security",
+  fileContains(
+    "supabase/migrations/20261111000001_nqm_quantum_gateway_schema.sql",
     "ENABLE ROW LEVEL SECURITY",
     "CREATE POLICY"
   )

@@ -655,6 +655,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30",
   },
   {
+    title: "NQM Quantum Hub",
+    description: "DST National Quantum Mission, C-DAC QSim circuits, BB84/E91 optical QKD testbeds & NQM fellows",
+    href: "/nqm",
+    icon: Atom,
+    iconBg: "bg-violet-500/10 dark:bg-violet-500/20",
+    iconColor: "text-violet-600 dark:text-violet-400",
+    badge: "Phase 76",
+    badgeBg: "bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",

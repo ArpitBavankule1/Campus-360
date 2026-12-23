@@ -449,6 +449,13 @@ graph TD
 - **C2S VLSI Manpower Fellows (`ISM-C2S-2026-XXX`)**: APAAR-verified B.Tech, M.Tech, Ph.D., and ATMP engineers with monthly stipend tracking and DRC/LVS sign-off evaluation scores.
 - **Silicon Tape-Out Citations (`ISM-SILICON-2026-XXXX`)**: Issues SHA-256 verifiable silicon fabrication seals and QR payloads certifying foundry tape-outs.
 
+### 66. ⚛️ Smart Campus National Quantum Mission (NQM) & QSim Institutional Quantum Gateway (Phase 76)
+- **Dedicated Portal (`/nqm`)**: DST NQM Thematic Hub spoke console, QSim MPI & superconducting circuit job queue, QKD optical/satellite link monitor, quantum fellowship roster, and proficiency seal vault backed by 5 RLS-secured PostgreSQL tables (`nqm_thematic_spoke`, `nqm_qsim_circuits`, `nqm_qkd_testbeds`, `nqm_quantum_scholars`, `nqm_quantum_certificates`) and 6 hardened REST APIs (`/api/nqm/spoke`, `/api/nqm/circuits`, `/api/nqm/qkd-links`, `/api/nqm/scholars`, `/api/nqm/certificates`, `/api/nqm/stats`).
+- **QSim & NISQ Circuit Queue (`NQM-QSIM-2026-XXXX`)**: Schedules VQE, QAOA, and Quantum Error Correction jobs across C-DAC QSim MPI, IISc-TIFR Transmon 8Q, and Qiskit GPU backends with qubit scale and gate fidelity metrics.
+- **Optical & Satellite QKD Testbeds (`NQM-QKD-2026-XXXX`)**: Tracks BB84 decoy-state fiber, E91 entanglement relays, CV-QKD, and ISRO-NQM links with live secret key rates (`kbps`) and QBER telemetry.
+- **NQM Quantum Fellows (`NQM-FEL-2026-XXX`)**: APAAR-verified Post-Doc, Ph.D., M.Tech, and UG quantum fellows with stipend tracking and circuit fidelity sign-off workflows.
+- **NQM Proficiency Seals (`NQM-CERT-2026-XXXX`)**: Issues SHA-256 verifiable quantum computing and QKD testbed credentials with QR verification URLs.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -707,6 +714,9 @@ node scripts/verify-phase74.mjs
 
 # Phase 75: Smart Campus India Semiconductor Mission (ISM) & C2S VLSI Gateway
 node scripts/verify-phase75.mjs
+
+# Phase 76: Smart Campus National Quantum Mission (NQM) & QSim Gateway
+node scripts/verify-phase76.mjs
 
 # Run Unit, Integration & Concurrency Test Suites (300-500 students load simulation)
 npm test

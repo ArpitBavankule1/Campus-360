@@ -428,6 +428,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 75",
   },
   {
+    title: "NQM Quantum Hub",
+    href: "/nqm",
+    icon: Atom,
+    badge: "Phase 76",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,

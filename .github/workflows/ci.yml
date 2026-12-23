@@ -219,6 +219,9 @@ jobs:
       - name: Verify Phase 75 (ISM & Chips-to-Startup C2S VLSI Gateway)
         run: node scripts/verify-phase75.mjs
 
+      - name: Verify Phase 76 (National Quantum Mission NQM & QSim Gateway)
+        run: node scripts/verify-phase76.mjs
+
       - name: Run Unit, Integration & Concurrency Test Suites
         run: npm test
 
