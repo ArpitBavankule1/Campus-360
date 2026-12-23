@@ -7893,3 +7893,160 @@ export interface IsmSummaryStats {
   scholars: IsmVlsiScholar[];
   certificates: IsmSiliconCertificate[];
 }
+
+// ============================================================================
+// Phase 76: Smart Campus National Quantum Mission (NQM) & QSim Gateway
+// ============================================================================
+
+export type NqmThematicHub =
+  | "T-Hub Quantum Computing & NISQ Simulation"
+  | "T-Hub Quantum Communications & QKD Networks"
+  | "T-Hub Quantum Sensing & NV-Diamond Metrology"
+  | "T-Hub Quantum Materials & Topological Devices";
+
+export type NqmSpokeStatus =
+  | "Active QSim & QKD Synchronized"
+  | "Cryogenic Calibration Window"
+  | "NQM Grant Milestone Audit";
+
+export type NqmSimulatorBackend =
+  | "C-DAC QSim MPI Statevector Cluster"
+  | "IISc-TIFR Superconducting Transmon 8Q"
+  | "Qiskit Aer GPU Tensor-Network Node"
+  | "Photonic Boson-Sampling Simulator";
+
+export type NqmCircuitJobStatus =
+  | "Queued on QSim Cluster"
+  | "Running Entanglement Sweep"
+  | "Completed Statevector Run";
+
+export type NqmQkdProtocol =
+  | "BB84 Decoy-State Fiber QKD"
+  | "E91 Entanglement-Based QKD"
+  | "CV-QKD Gaussian Modulated Link"
+  | "ISRO-NQM Free-Space Satellite Downlink";
+
+export type NqmLinkStatus =
+  | "Entangled Link Locked"
+  | "Photon Alignment Calibration"
+  | "Maintenance Window";
+
+export type NqmScholarTrack =
+  | "NQM Post-Doctoral Quantum Fellow"
+  | "NQM Ph.D. Quantum Architecture Scholar"
+  | "DST Quantum-Enabled M.Tech Fellow"
+  | "UG Quantum Information Research Intern";
+
+export type NqmScholarStatus =
+  | "Active NQM Fellow"
+  | "Circuit Fidelity Verified"
+  | "Graduated NQM Fellow";
+
+export type NqmCertificateType =
+  | "DST NQM Quantum Computing Citation"
+  | "C-DAC QSim Algorithmic Fidelity Seal"
+  | "QKD Optical Security Testbed Credential"
+  | "NISQ Error-Mitigation Research Award";
+
+export type NqmCertificateStatus = "Issued Active" | "Revoked";
+
+export interface NqmThematicSpoke {
+  id: string;
+  college_id?: string;
+  spoke_code: string;
+  college_name: string;
+  aishe_code: string;
+  thematic_hub: NqmThematicHub;
+  nodal_mentor_hub: string;
+  sanctioned_nqm_grant_lakh: number;
+  principal_coordinator_name: string;
+  principal_coordinator_email: string;
+  principal_coordinator_phone: string;
+  max_simulated_qubits: number;
+  qkd_fiber_span_km: number;
+  active_quantum_scholars: number;
+  naac_research_score: number;
+  spoke_status: NqmSpokeStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NqmQsimCircuitJob {
+  id: string;
+  college_id?: string;
+  circuit_code: string;
+  experiment_title: string;
+  algorithm_family: string;
+  simulator_backend: NqmSimulatorBackend;
+  qubit_count: number;
+  circuit_depth: number;
+  fidelity_pct: number;
+  lead_researcher: string;
+  job_status: NqmCircuitJobStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NqmQkdTestbedLink {
+  id: string;
+  college_id?: string;
+  link_code: string;
+  corridor_name: string;
+  qkd_protocol: NqmQkdProtocol;
+  optical_distance_km: number;
+  secret_key_rate_kbps: number;
+  qber_pct: number;
+  link_status: NqmLinkStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NqmQuantumScholar {
+  id: string;
+  college_id?: string;
+  scholar_code: string;
+  scholar_name: string;
+  scholar_track: NqmScholarTrack;
+  department: string;
+  apaar_id: string;
+  research_topic: string;
+  monthly_stipend_inr: number;
+  benchmark_fidelity_score: number;
+  status: NqmScholarStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NqmQuantumCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  scholar_code: string;
+  recipient_name: string;
+  apaar_id: string;
+  certificate_type: NqmCertificateType;
+  qubits_certified: number;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: NqmCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface NqmSummaryStats {
+  spokeCode: string;
+  thematicHub: NqmThematicHub;
+  maxSimulatedQubits: number;
+  totalLogicalQubitsSimulated: number;
+  avgQkdKeyRateKbps: number;
+  totalStipendMonthlyInr: number;
+  completedSimulationsCount: number;
+  activeScholarsCount: number;
+  naacResearchScore: number;
+  spoke: NqmThematicSpoke;
+  circuits: NqmQsimCircuitJob[];
+  qkdLinks: NqmQkdTestbedLink[];
+  scholars: NqmQuantumScholar[];
+  certificates: NqmQuantumCertificate[];
+}
