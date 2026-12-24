@@ -8050,3 +8050,159 @@ export interface NqmSummaryStats {
   scholars: NqmQuantumScholar[];
   certificates: NqmQuantumCertificate[];
 }
+
+// ============================================================================
+// Phase 77: Smart Campus ISRO-RESPOND, IN-SPACe CubeSat & NavIC/Bhuvan Gateway
+// ============================================================================
+
+export type IsroCellTier =
+  | "ISRO Space Technology Incubation Cell (S-TIC)"
+  | "ISRO-RESPOND Institutional Nodal Center"
+  | "IN-SPACe Academic CubeSat & POEM Spoke";
+
+export type IsroCellStatus =
+  | "IN-SPACe Telemetry Online"
+  | "Thermovac Readiness Review"
+  | "POEM Manifest Integration";
+
+export type IsroOrbitClass =
+  | "PSLV POEM Hosted Orbital Payload"
+  | "SSLV 3U / 6U Student CubeSat"
+  | "IN-SPACe Sub-Orbital Sounding Rocket"
+  | "High-Altitude Stratospheric CanSat";
+
+export type IsroMissionGate =
+  | "PDR Concept & Link Budget"
+  | "CDR & Thermovac Clean"
+  | "IN-SPACe Flight Clearance"
+  | "POEM / SSLV Orbital Telemetry Active";
+
+export type IsroGeospatialStream =
+  | "NavIC L5 / S-Band Dual-Freq GNSS Station"
+  | "NRSC Bhuvan LULC & Crop GIS Feed"
+  | "MOSDAC Cyclone & Atmospheric Telemetry"
+  | "ISRO-Cartosat Campus Digital Elevation Sync";
+
+export type IsroFeedStatus =
+  | "NavIC Lock Synchronized"
+  | "Ephemeris Calibration"
+  | "Ground Antenna Maintenance";
+
+export type IsroScholarTrack =
+  | "ISRO-RESPOND Doctoral Fellow"
+  | "IN-SPACe CubeSat GNC M.Tech Fellow"
+  | "NavIC SDR & RF Payload Researcher"
+  | "UG Orbital Systems Student Lead";
+
+export type IsroScholarStatus =
+  | "Active SpaceTech Fellow"
+  | "Thermovac & CDR Verified"
+  | "Flight Heritage Alumni";
+
+export type IsroCertificateType =
+  | "IN-SPACe CubeSat Flight Readiness Citation"
+  | "ISRO-RESPOND Space Research Investigator Seal"
+  | "NavIC Dual-Frequency Receiver Calibration Award"
+  | "PSLV POEM Orbital Telemetry Contributor";
+
+export type IsroCertificateStatus = "Issued Active" | "Revoked";
+
+export interface IsroInspaceCell {
+  id: string;
+  college_id?: string;
+  cell_code: string;
+  college_name: string;
+  aishe_code: string;
+  cell_tier: IsroCellTier;
+  nodal_isro_center: string;
+  inspace_auth_id: string;
+  respond_grant_lakh: number;
+  principal_investigator_name: string;
+  principal_investigator_email: string;
+  principal_investigator_phone: string;
+  cubesat_missions_active: number;
+  navic_stations_online: number;
+  spacetech_scholars_count: number;
+  naac_research_score: number;
+  cell_status: IsroCellStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IsroCubesatMission {
+  id: string;
+  college_id?: string;
+  mission_code: string;
+  mission_name: string;
+  payload_architecture: string;
+  orbit_class: IsroOrbitClass;
+  dry_mass_kg: number;
+  telemetry_band: string;
+  lead_engineer: string;
+  mission_gate: IsroMissionGate;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IsroNavicBhuvanFeed {
+  id: string;
+  college_id?: string;
+  feed_code: string;
+  station_name: string;
+  geospatial_stream: IsroGeospatialStream;
+  carrier_snr_dbhz: number;
+  spatial_resolution_m: number;
+  uptime_pct: number;
+  feed_status: IsroFeedStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IsroSpacetechScholar {
+  id: string;
+  college_id?: string;
+  scholar_code: string;
+  scholar_name: string;
+  scholar_track: IsroScholarTrack;
+  department: string;
+  apaar_id: string;
+  subsystem_focus: string;
+  monthly_stipend_inr: number;
+  flight_readiness_score: number;
+  status: IsroScholarStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IsroFlightCertificate {
+  id: string;
+  college_id?: string;
+  certificate_code: string;
+  scholar_code: string;
+  recipient_name: string;
+  apaar_id: string;
+  certificate_type: IsroCertificateType;
+  mission_code_certified: string;
+  issue_date: string;
+  qr_payload: string;
+  verification_hash: string;
+  status: IsroCertificateStatus;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface IsroSummaryStats {
+  cellCode: string;
+  cellTier: IsroCellTier;
+  totalPayloadMassKg: number;
+  avgNavicSnrDbhz: number;
+  totalStipendMonthlyInr: number;
+  flightReadyMissionsCount: number;
+  spacetechScholarsCount: number;
+  naacResearchScore: number;
+  cell: IsroInspaceCell;
+  missions: IsroCubesatMission[];
+  navicFeeds: IsroNavicBhuvanFeed[];
+  scholars: IsroSpacetechScholar[];
+  certificates: IsroFlightCertificate[];
+}
