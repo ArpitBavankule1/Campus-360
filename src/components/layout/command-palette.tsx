@@ -182,6 +182,7 @@ export function CommandPalette() {
     { id: "p-indiaai", title: "INDIAai & PARAM Supercomputing Hub", subtitle: "MeitY AIRAWAT GPU quotas, INDIAai fellows, AIKosh sovereign datasets & NSM compute seals", category: "Navigation", href: "/indiaai", icon: Cpu },
     { id: "p-ism", title: "ISM & Chips-to-Startup (C2S) VLSI Hub", subtitle: "MeitY ChipIN EDA license pools, SCL Mohali 180nm MPW tape-outs, C2S scholars & silicon citations", category: "Navigation", href: "/ism", icon: Server },
     { id: "p-nqm", title: "National Quantum Mission (NQM) & QSim Hub", subtitle: "DST C-DAC QSim statevector circuits, BB84/E91 QKD testbeds, NQM fellows & quantum seals", category: "Navigation", href: "/nqm", icon: Atom },
+    { id: "p-isro", title: "ISRO-RESPOND & IN-SPACe CubeSat Hub", subtitle: "S-TIC CubeSat & POEM orbital payloads, NavIC IRNSS & Bhuvan GIS streams, SpaceTech fellows & flight citations", category: "Navigation", href: "/isro", icon: Rocket },
     { id: "p-explore", title: "Campus Explorer", subtitle: "Directory of buildings & facilities", category: "Navigation", href: "/explore", icon: Compass },
     { id: "p-map", title: "Interactive 3D Campus Map", subtitle: "Real-time geographical pinpoints", category: "Navigation", href: "/map", icon: MapPin },
     { id: "p-time", title: "Class Timetable", subtitle: "Day-wise lecture routines", category: "Navigation", href: "/timetable", icon: CalendarDays },

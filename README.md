@@ -456,6 +456,13 @@ graph TD
 - **NQM Quantum Fellows (`NQM-FEL-2026-XXX`)**: APAAR-verified Post-Doc, Ph.D., M.Tech, and UG quantum fellows with stipend tracking and circuit fidelity sign-off workflows.
 - **NQM Proficiency Seals (`NQM-CERT-2026-XXXX`)**: Issues SHA-256 verifiable quantum computing and QKD testbed credentials with QR verification URLs.
 
+### 67. 🚀 Smart Campus ISRO-RESPOND, IN-SPACe CubeSat & NavIC/Bhuvan Gateway (Phase 77)
+- **Dedicated Portal (`/isro`)**: ISRO S-TIC & IN-SPACe institutional cell console, CubeSat/PSLV-POEM mission manifest, NavIC IRNSS & NRSC Bhuvan geospatial feed monitor, SpaceTech fellowship roster, and flight heritage vault backed by 5 RLS-secured PostgreSQL tables (`isro_inspace_cell`, `isro_cubesat_missions`, `isro_navic_bhuvan_feeds`, `isro_spacetech_scholars`, `isro_flight_certificates`) and 6 hardened REST APIs (`/api/isro/cell`, `/api/isro/missions`, `/api/isro/navic-feeds`, `/api/isro/scholars`, `/api/isro/certificates`, `/api/isro/stats`).
+- **CubeSat & PSLV POEM Payload Manifest (`ISRO-SAT-2026-XXXX`)**: Tracks 3U/6U CubeSats, PSLV POEM hosted payloads, sounding rockets, dry mass budgets, RF bands, and PDR/CDR/IN-SPACe flight clearance gates.
+- **NavIC & NRSC Bhuvan Feeds (`ISRO-NAVIC-2026-XXXX`)**: Monitors L5/S-Band campus GNSS receivers, Bhuvan LULC GIS streams, MOSDAC atmospheric feeds, carrier SNR (`dB-Hz`), and station uptime.
+- **IN-SPACe & RESPOND SpaceTech Fellows (`ISRO-SCH-2026-XXX`)**: APAAR-verified aerospace, avionics, and NavIC SDR researchers with monthly stipends and thermovac/CDR verification tracking.
+- **Flight Heritage Citations (`ISRO-CERT-2026-XXXX`)**: Issues SHA-256 verifiable IN-SPACe flight readiness and POEM orbital telemetry credentials with QR verification links.
+
 ---
 
 ## 🛠️ Technology Stack
@@ -717,6 +724,9 @@ node scripts/verify-phase75.mjs
 
 # Phase 76: Smart Campus National Quantum Mission (NQM) & QSim Gateway
 node scripts/verify-phase76.mjs
+
+# Phase 77: Smart Campus ISRO-RESPOND & IN-SPACe CubeSat Gateway
+node scripts/verify-phase77.mjs
 
 # Run Unit, Integration & Concurrency Test Suites (300-500 students load simulation)
 npm test

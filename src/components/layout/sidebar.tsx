@@ -434,6 +434,12 @@ const studentNavItems: NavItem[] = [
     badge: "Phase 76",
   },
   {
+    title: "ISRO & IN-SPACe Hub",
+    href: "/isro",
+    icon: Rocket,
+    badge: "Phase 77",
+  },
+  {
     title: "Campus Explorer",
     href: "/explore",
     icon: Compass,

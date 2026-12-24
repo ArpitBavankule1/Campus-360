@@ -222,6 +222,9 @@ jobs:
       - name: Verify Phase 76 (National Quantum Mission NQM & QSim Gateway)
         run: node scripts/verify-phase76.mjs
 
+      - name: Verify Phase 77 (ISRO-RESPOND & IN-SPACe CubeSat Gateway)
+        run: node scripts/verify-phase77.mjs
+
       - name: Run Unit, Integration & Concurrency Test Suites
         run: npm test
 

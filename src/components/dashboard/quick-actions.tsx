@@ -665,6 +665,16 @@ const actionItems: QuickActionItem[] = [
     badgeBg: "bg-violet-500/15 text-violet-600 dark:text-violet-400 border-violet-500/30",
   },
   {
+    title: "ISRO & IN-SPACe Hub",
+    description: "ISRO-RESPOND S-TIC cell, CubeSat / POEM orbital payloads, NavIC L5 & Bhuvan GIS feeds & scholars",
+    href: "/isro",
+    icon: Rocket,
+    iconBg: "bg-orange-500/10 dark:bg-orange-500/20",
+    iconColor: "text-orange-600 dark:text-orange-400",
+    badge: "Phase 77",
+    badgeBg: "bg-orange-500/15 text-orange-600 dark:text-orange-400 border-orange-500/30",
+  },
+  {
     title: "Notices & Circulars",
     description: "Official notifications, examination routines & circulars",
     href: "/notices",
